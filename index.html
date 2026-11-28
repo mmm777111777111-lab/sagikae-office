@@ -446,6 +446,7 @@ body.chat-open .chat-fab{opacity:0;transform:translateY(10px);pointer-events:non
 .chat-head-actions{margin-left:auto;display:flex;align-items:center;gap:6px}
 .chat-reset{font-size:10.5px;font-weight:800;color:#8A5A34;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 10px;white-space:nowrap;transition:.15s}
 .chat-reset:hover{background:#FFF3E0;border-color:#E4CEAC}
+.chat-reset.armed{background:#FDECEA;border-color:#F3C9C1;color:#B4452F}
 .chat-x{width:30px;height:30px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#8A5A34;background:#fff;border:1px solid var(--line)}
 .chat-x:hover{background:#FFF3E0}
 .chat-switch{display:flex;gap:6px;overflow-x:auto;margin-top:9px;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -1582,7 +1583,7 @@ function questionsReply(k){
 function threadDayReply(){
   var posts = [
     {ch:'스레드', ttl:'08:30 · ' + THREAD_QS[0], kind:'질문'},
-    {ch:'스레드', ttl:'12:20 · ' + THREAD_LINES[1], kind:'썰'},
+    {ch:'스레드', ttl:'12:20 · ' + THREAD_LINES[2], kind:'썰'},
     {ch:'스레드', ttl:'21:00 · ' + THREAD_LINES[4], kind:'작가'}
   ];
   return {text:'오늘 스레드 3개, 시간 맞춰 올리면 이렇게 돼요 🐶\n· 08:30 질문형 — 출근길에 반응 좋아요\n· 12:20 한 줄 썰 — 점심에 잘 붙어요\n· 21:00 작가 글 — 밤에 저장이 많이 붙어요', items: posts};
@@ -1790,6 +1791,7 @@ function ensureGreeting(k){
 }
 function setAssistant(k){
   if(!ASSISTANTS[k]) return;
+  disarmReset();
   chatKey = k;
   store.set(CHAT_LAST_KEY, k);
   ensureGreeting(k);
@@ -1798,6 +1800,11 @@ function setAssistant(k){
   $('#chatInput').placeholder = ASSISTANTS[k].ph;
   renderChat();
   updateSendState();
+}
+function disarmReset(){
+  resetArmed = 0;
+  var b = $('#chatReset');
+  if(b){ b.textContent = '대화 초기화'; b.classList.remove('armed'); }
 }
 function updateSendState(){
   var busy = !!typing[chatKey];
@@ -1865,16 +1872,18 @@ $('#chatForm').addEventListener('submit', function(e){
   inp.value = '';
 });
 $('#chatReset').addEventListener('click', function(){
-  if(Date.now() - resetArmed > 2600){
+  if(Date.now() - resetArmed > 8000){
     resetArmed = Date.now();
-    toast('한 번 더 누르면 ' + ASSISTANTS[chatKey].name + '와의 대화가 지워져요');
+    this.textContent = '정말 지울까요?';
+    this.classList.add('armed');
+    toast(ASSISTANTS[chatKey].name + '와의 대화를 지울까요? 한 번 더 눌러 주세요');
     return;
   }
-  resetArmed = 0;
   chats[chatKey] = [];
   saveChats();
   ensureGreeting(chatKey);
   renderChat();
+  disarmReset();
   toast('대화를 초기화했어요');
 });
 
