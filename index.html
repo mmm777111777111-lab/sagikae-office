@@ -242,6 +242,7 @@ main{max-width:960px;margin:0 auto;padding:10px 14px 40px}
 .dl{margin-top:12px;display:grid;gap:7px}
 .dl div{display:flex;gap:8px;font-size:12.5px;font-weight:700;color:#6B5540}
 .dl b{flex:0 0 auto;color:var(--muted);font-weight:800;min-width:64px}
+.dl .qb{color:#C9A97C;font-weight:800;flex:0 0 auto;width:8px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tag{font-size:11px;font-weight:800;color:#8A5A34;background:#FBF0DF;border:1px solid #F0DFC6;border-radius:999px;padding:3px 9px}
 
@@ -566,7 +567,7 @@ footer b{color:#8A5A34}
 
     <div class="sec-head">
       <h2>📌 이번 주 할 일</h2>
-      <span class="hint">2026년 11월 4주차</span>
+      <span class="hint">11/28 ~ 12/04</span>
     </div>
     <div class="tasks">
       <div class="task"><span class="te">🎬</span><span class="tn">쇼츠 1화 「비 오는 날 손님의 최후」 예약 업로드 시간 정하기</span><span class="tt">오늘</span></div>
@@ -740,13 +741,13 @@ var TASKS = [
 ];
 
 var WEEK = [
+  {d:'토', dt:'11/28', items:['쇼츠 예약 업로드 시간 정하기','주간 리뷰 10분','다음 주 아이디어']},
+  {d:'일', dt:'11/29', items:['푹 쉬기','메모만 남기기']},
   {d:'월', dt:'11/30', items:['10:00 아이디어 회의','스레드 초안 3개','블로그 소재 확정']},
   {d:'화', dt:'12/01', items:['블로그 초안 쓰기','결제수단 점검 09:00','스레드 1건']},
   {d:'수', dt:'12/02', items:['쇼츠 대본·녹음','블로그 사진 고르기','댓글 답장']},
   {d:'목', dt:'12/03', items:['블로그 발행 19:00','스레드 2건','다음 소재 1개']},
-  {d:'금', dt:'12/04', items:['쇼츠 편집','예약 업로드 세팅','주간 지표 확인']},
-  {d:'토', dt:'12/05', items:['주간 리뷰 10분','다음 주 아이디어','라운지 (쉼)']},
-  {d:'일', dt:'12/06', items:['푹 쉬기','메모만 남기기']}
+  {d:'금', dt:'12/04', items:['쇼츠 편집','예약 업로드 세팅','주간 지표 확인']}
 ];
 
 /* ── 저장소 ── */
@@ -826,7 +827,7 @@ function selectRoom(key){
   document.querySelectorAll('.pin').forEach(function(p){ p.classList.toggle('active', p.dataset.key === key); });
   document.querySelectorAll('.room-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.key === key); });
 
-  var q = r.queue.map(function(x){ return '<div><b>·</b><span>' + x + '</span></div>'; }).join('');
+  var q = r.queue.map(function(x){ return '<div><span class="qb">•</span><span>' + x + '</span></div>'; }).join('');
   var tags = r.tags.map(function(t){ return '<span class="tag">' + t + '</span>'; }).join('');
 
   var box = $('#roomDetail');
@@ -1016,7 +1017,7 @@ var weekBox = $('#week');
 WEEK.forEach(function(d, i){
   var w = el('div', 'day' + (i === 0 ? ' today' : ''));
   var li = d.items.map(function(x){ return '<li>' + x + '</li>'; }).join('');
-  w.innerHTML = '<div class="dn">' + d.d + (i === 0 ? ' · 이번 주' : '') + '</div>' +
+  w.innerHTML = '<div class="dn">' + d.d + (i === 0 ? ' · 오늘' : '') + '</div>' +
                 '<div class="dt">' + d.dt + '</div><ul>' + li + '</ul>';
   weekBox.appendChild(w);
 });
