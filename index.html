@@ -1352,6 +1352,7 @@ var chatOpen = false;
 var chatKey = store.get(CHAT_LAST_KEY, 'chief');
 if(A_ORDER.indexOf(chatKey) < 0) chatKey = 'chief';
 var typing = {};
+var chatGen = {chief:0, yt:0, blog:0, th:0};
 var resetArmed = 0;
 var rotCursor = {};
 
@@ -1844,6 +1845,7 @@ function sendChat(text){
   if(!text) return;
   if(typing[chatKey]){ toast('답변 쓰는 중이에요, 잠깐만요 ✍️'); return; }
   var k = chatKey;
+  var gen = chatGen[k];
   chats[k].push({r:'u', t:text, at:Date.now()});
   saveChats();
   typing[k] = true;
@@ -1851,6 +1853,7 @@ function sendChat(text){
   updateSendState();
   var wait = 620 + Math.round(Math.random() * 520);
   setTimeout(function(){
+    if(gen !== chatGen[k]){ typing[k] = false; updateSendState(); return; }
     var reply = replyFor(k, text);
     typing[k] = false;
     chats[k].push({r:'b', t:reply.text, items:reply.items || null, at:Date.now()});
@@ -1879,10 +1882,13 @@ $('#chatReset').addEventListener('click', function(){
     toast(ASSISTANTS[chatKey].name + '와의 대화를 지울까요? 한 번 더 눌러 주세요');
     return;
   }
+  chatGen[chatKey]++;
+  typing[chatKey] = false;
   chats[chatKey] = [];
   saveChats();
   ensureGreeting(chatKey);
   renderChat();
+  updateSendState();
   disarmReset();
   toast('대화를 초기화했어요');
 });
