@@ -8,7 +8,7 @@
 <meta name="description" content="그린피·카트비·캐디피 1/N부터 타당·스킨스 내기까지, 18홀 끝나고 1분 만에 끝내는 골프 라운딩 정산기">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛳</text></svg>">
 <style>
-  :root{
+  :root{ color-scheme:light;
     --green-900:#0f4a2c; --green-800:#155a36; --green-700:#1d6b41; --green-600:#25804f;
     --green-500:#2f9a5f; --green-100:#e3f3e8; --green-50:#f2faf4;
     --sun:#ffd23f; --sun-soft:#fff6d1;
@@ -165,6 +165,16 @@
     transition:opacity .25s, transform .25s; pointer-events:none;
   }
   .toast.show{opacity:1; transform:translate(-50%,0)}
+  .modal{position:fixed; inset:0; z-index:30; background:rgba(15,40,25,.55); display:flex; align-items:flex-end; justify-content:center; padding:16px}
+  .modal[hidden]{display:none}
+  .modal .sheet{background:#fff; border-radius:22px; padding:20px; width:100%; max-width:600px; margin-bottom:env(safe-area-inset-bottom)}
+  .modal .sheet b{font-size:21px}
+  .modal .sheet p{margin:6px 0 10px; color:var(--ink-soft); font-size:16px}
+  .modal textarea{width:100%; height:42vh; font:inherit; font-size:16px; line-height:1.5; padding:12px; border:2px solid var(--line); border-radius:14px; background:var(--green-50); color:var(--ink)}
+  main{padding-inline:max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px))}
+  .bar{padding-left:max(14px, env(safe-area-inset-left, 0px)); padding-right:max(14px, env(safe-area-inset-right, 0px))}
+  :focus-visible{outline:3px solid var(--sun); outline-offset:2px}
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important} }
   .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
   @media (max-width:380px){
     body{font-size:18px}
@@ -316,6 +326,14 @@
   <button type="button" class="btn btn-share" id="share" aria-label="공유하기" hidden>📤</button>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
+<div class="modal" id="manualCopy" hidden>
+  <div class="sheet">
+    <b>복사가 막혀 있어요 😅</b>
+    <p>아래 글을 길게 눌러 ‘전체 선택 → 복사’ 해주세요.</p>
+    <textarea id="manualText" readonly></textarea>
+    <button type="button" class="btn btn-blog" id="manualClose">닫기</button>
+  </div>
+</div>
 
 <script>
 (() => {
@@ -542,7 +560,8 @@
       C.items.forEach(([k, v]) => { if (v) h += `<div class="big"><span class="k">${k}</span><span class="v">${won(v)}</span></div>`; });
       if (C.diff) h += `<div class="big"><span class="k">${C.diff > 0 ? '총무 남는 돈 🍺' : '총무 부족분'}</span><span class="v ${C.diff > 0 ? 'pos' : 'neg'}">${signed(C.diff)}</span></div>`;
     } else {
-      h = '<div class="big"><span class="k">비용을 입력하면 1/N이 여기 떠요</span><span class="v">⛳</span></div>';
+      h = '<div class="big"><span class="k">비용을 입력하면 1/N이 여기 떠요</span><span class="v">⛳</span></div>'
+        + '<button type="button" class="btn btn-ghost" id="demo">👀 예시로 먼저 구경하기</button>';
     }
     $('#costResult').innerHTML = h;
     // bets
@@ -622,15 +641,38 @@
       const ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
     } catch (e) { return false; }
   }
-  $('#copy').addEventListener('click', async () => {
+  const showManual = t => {
+    const m = $('#manualCopy'), ta = $('#manualText');
+    ta.value = t; m.hidden = false; ta.focus(); ta.select();
+  };
+  $('#manualClose').addEventListener('click', () => { $('#manualCopy').hidden = true; });
+  const doCopy = async () => {
     const t = buildText();
     if (await copyText(t)) toast('✅ 복사 완료! 단톡방에 붙여넣기 하세요');
-    else { toast('복사가 막혀 있어요. 길게 눌러 복사해 주세요'); window.prompt('아래 내용을 복사하세요', t); }
-  });
+    else showManual(t);
+  };
+  $('#copy').addEventListener('click', doCopy);
   if (navigator.share) {
     $('#share').hidden = false;
-    $('#share').addEventListener('click', () => navigator.share({ text: buildText() }).catch(() => {}));
+    $('#share').addEventListener('click', () => navigator.share({ text: buildText() })
+      .catch(e => { if (!e || e.name !== 'AbortError') doCopy(); }));
   }
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#demo')) return;
+    Object.assign(S, {
+      n: 4, names: ['김부장', '이프로', '박사장', '최총무'], boss: 3, course: '예시CC',
+      greenMode: 'person', green: 200000, cart: 120000, caddie: 170000, food: 87500, etc: 0,
+      strokeOn: true, strokeUnit: 1000, scores: ['92', '85', '99', '88'], hcp: ['', '', '5', ''],
+      skinsOn: true, skinValue: 5000, skins: ['3', '5', '1', '2']
+    });
+    moneyIds.forEach(id => setMoneyField(id, S[id]));
+    $('#course').value = S.course;
+    $$('#nseg button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n === S.n)));
+    ['#tStroke', '#tSkins'].forEach(t => $(t).setAttribute('aria-checked', 'true'));
+    ['#pStroke', '#pSkins'].forEach(p => $(p).hidden = false);
+    renderPlayers(); renderGrids(); update();
+    toast('예시 값이에요. 내 라운딩으로 바꿔 입력하세요');
+  });
 
   // ---------------- other fields
   ['date','course','bank'].forEach(id => {
@@ -642,7 +684,13 @@
     el.addEventListener('change', () => { S[id] = id === 'unit' ? +el.value : el.value; update(); });
   });
   $('#reset').addEventListener('click', () => {
-    if (!confirm('금액·타수·내기 입력을 지울까요? (이름·총무·계좌는 유지)')) return;
+    const rb = $('#reset');
+    if (!rb.dataset.armed) {
+      rb.dataset.armed = '1'; rb.textContent = '⚠️ 한 번 더 누르면 지워져요 (이름·계좌는 유지)';
+      clearTimeout(rb._t); rb._t = setTimeout(() => { delete rb.dataset.armed; rb.textContent = '🔄 새 라운딩 (금액·타수 초기화)'; }, 3500);
+      return;
+    }
+    delete rb.dataset.armed; clearTimeout(rb._t); rb.textContent = '🔄 새 라운딩 (금액·타수 초기화)';
     const keep = { n:S.n, names:S.names, boss:S.boss, bank:S.bank, payMode:S.payMode, unit:S.unit, rmode:S.rmode, greenMode:S.greenMode };
     S = Object.assign(blank(), keep);
     moneyIds.forEach(id => setMoneyField(id, 0));
