@@ -159,12 +159,12 @@ main{max-width:960px;margin:0 auto;padding:10px 14px 40px}
   padding:9px;box-shadow:var(--shadow-m);max-width:880px;margin:0 auto;
 }
 .map-wrap{
-  position:relative;border-radius:16px;overflow:hidden;
+  position:relative;border-radius:16px;
   aspect-ratio:1402/1122;background:#F3E5D2;
   isolation:isolate;
 }
 .map-wrap img{
-  width:100%;height:100%;object-fit:cover;
+  width:100%;height:100%;object-fit:cover;border-radius:16px;
   transition:filter .45s ease, transform .6s ease;
 }
 .map-wrap.style-basic img{filter:saturate(.95) brightness(1.02)}
@@ -211,6 +211,31 @@ main{max-width:960px;margin:0 auto;padding:10px 14px 40px}
   color:#fff;border-color:rgba(107,66,39,.3);box-shadow:0 6px 16px rgba(138,90,52,.35);
 }
 .pin.active .pin-label{font-size:clamp(10px,1.65vw,13px)}
+
+/* 캐릭터 말풍선 */
+.pin.saying{z-index:4}
+.bubble-say{
+  position:absolute;left:50%;bottom:calc(100% + 9px);
+  transform:translateX(-50%) translateY(6px) scale(.86);transform-origin:50% 100%;
+  width:max-content;max-width:min(250px,34vw);white-space:normal;
+  background:#FFFDF8;border:1.5px solid #E2CBAA;border-radius:14px;
+  padding:5px 10px 6px;
+  font-size:clamp(9.5px,1.6vw,13.5px);font-weight:800;line-height:1.35;color:#4A3626;
+  text-align:center;letter-spacing:-.02em;
+  box-shadow:0 6px 16px rgba(120,80,40,.2);
+  opacity:0;pointer-events:none;
+  transition:opacity .25s ease, transform .32s cubic-bezier(.2,1.4,.4,1);
+}
+.pin[data-dir="down"] > .bubble-say{bottom:calc(100% + min(8vw,64px))}
+.bubble-say::after{
+  content:"";position:absolute;left:50%;top:100%;
+  width:9px;height:9px;background:#FFFDF8;
+  border-right:1.5px solid #E2CBAA;border-bottom:1.5px solid #E2CBAA;
+  transform:translate(-50%,-50%) rotate(45deg);
+}
+.bubble-say.show{opacity:1;pointer-events:auto;transform:translateX(-50%) scale(1)}
+.bubble-say .who{display:block;font-size:.78em;color:#A4693C;margin-bottom:1px}
+@media(max-width:480px){.bubble-say{max-width:44vw;padding:4px 8px 5px;border-radius:11px}}
 
 /* rooms legend */
 .rooms{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
@@ -789,7 +814,8 @@ var ROOMS = {
   chief: {
     emoji:'👑', name:'지휘실', short:'사기캐 총괄', role:'사기캐 · 비서실 총괄', chat:'chief',
     who:'사기캐 (대표 비서)', status:'가동 중', busy:false,
-    x:26, y:27, dir:'up',
+    x:26, y:27, dir:'up', nick:'사기캐',
+    talk:['민경님, 오늘 할 일 정리 끝! 👑','다들 진행 상황 보고해 주세요~','이번 주 5건 발행 가즈아 🔥','민경님은 커피 한 잔 하고 오세요 ☕'],
     doing:'민경님의 오늘 일정과 콘텐츠 3채널 진행 상황을 확인하고, 비서 3명에게 오늘 할 일을 나눠 주는 중이에요.',
     goal:'이번 주 콘텐츠 5건 발행 로드맵 확정',
     queue:['오늘 훅 후보 3개 최종 선택','쇼츠 예약 업로드 시간 확정','블로그 초안 검수'],
@@ -807,7 +833,8 @@ var ROOMS = {
   youtube: {
     emoji:'🎬', name:'유튜브 비서', short:'우튜브 쇼츠 PD', role:'유튜브 · 우튜브 채널 PD', chat:'yt',
     who:'고양이 비서 “냥PD”', status:'대본 작업 중', busy:true,
-    x:33, y:52, dir:'up',
+    x:33, y:52, dir:'up', nick:'냥PD',
+    talk:['컷 6개 다 맞췄다냥 🎬','자막 싱크 0.1초까지 본다냥','이번 쇼츠 터질 각이다냥 🔥','업로드 시간만 정해주세요냥!'],
     doing:'「비 오는 날 “돈 벌어서 좋지?” 하던 손님의 최후」 50초 쇼츠 대본을 승인본으로 다듬고, 장면 6개 컷과 자막 타이밍을 맞추는 중이에요.',
     goal:'쇼츠 1화 완성 → 예약 업로드',
     queue:['장면 6컷 확인','자막·나레이션 싱크','예약 업로드 시간 확정'],
@@ -816,7 +843,8 @@ var ROOMS = {
   blog: {
     emoji:'✍️', name:'블로그 비서', short:'네이버 블로그', role:'네이버 블로그 에디터', chat:'blog',
     who:'토끼 비서 “토리”', status:'초안 작성 중', busy:true,
-    x:49, y:48, dir:'down',
+    x:49, y:48, dir:'down', nick:'토리',
+    talk:['초안 60%까지 왔어요 ✍️','소제목부터 깡총깡총 잡는 중 🐰','사진 3장 골라 둘게요!','검색에 잘 걸리게 다듬는 중이에요'],
     doing:'「캐디 10년, 몸이 남긴 것들」 초안을 쓰고 있어요. 검색으로 들어올 사람을 위해 소제목과 첫 문단을 먼저 잡았어요.',
     goal:'이번 주 블로그 2편 (검색형 1 + 썰 1)',
     queue:['초안 60% 마무리','사진 3장 고르기','해시태그·요약 정리'],
@@ -825,7 +853,8 @@ var ROOMS = {
   threads: {
     emoji:'🧵', name:'스레드 비서', short:'스레드 라이터', role:'스레드 · 짧은 글 라이터', chat:'th',
     who:'강아지 비서 “몽이”', status:'예약 발행 준비', busy:false,
-    x:63, y:48, dir:'up',
+    x:63, y:48, dir:'up', nick:'몽이',
+    talk:['질문글 3개 예약 완료 멍! 🐶','댓글 달리면 바로 답장할게요','오늘 스레드는 이걸로 간다멍','하루 1건, 꼬박꼬박 멍멍!'],
     doing:'질문형 짧은 글 3개를 예약 발행 대기 중이에요. 댓글이 붙기 쉬운 마무리 문장으로 다듬었어요.',
     goal:'이번 주 스레드 7건 (하루 1건)',
     queue:['질문글 3개 예약','웹소설 작가 글 1건','댓글 답장 문구'],
@@ -1028,9 +1057,52 @@ function selectRoom(key){
 
   var talkBtn = $('#detailTalk');
   if(talkBtn) talkBtn.addEventListener('click', function(){ openChat(r.chat); });
+  if(typeof sayFor === 'function' && sayEls) sayFor(key);
 }
 
 selectRoom('chief');
+
+/* 캐릭터 말풍선 */
+var SAY_KEYS = Object.keys(ROOMS).filter(function(k){ return ROOMS[k].talk; });
+var sayEls = {}, sayIdx = {}, sayTurn = 0, sayTimer = null, sayShown = null;
+SAY_KEYS.forEach(function(key){
+  var pin = pinsBox.querySelector('.pin[data-key="' + key + '"]');
+  var host = ROOMS[key].dir === 'up' ? pin.querySelector('.pin-label') : pin;
+  var b = el('span', 'bubble-say');
+  b.setAttribute('aria-hidden', 'true');
+  host.appendChild(b);
+  sayEls[key] = b;
+  sayIdx[key] = 0;
+});
+function say(key){
+  if(sayShown && sayShown !== key){
+    sayEls[sayShown].classList.remove('show');
+    sayEls[sayShown].closest('.pin').classList.remove('saying');
+  }
+  var r = ROOMS[key], b = sayEls[key];
+  b.innerHTML = '<span class="who">' + r.emoji + ' ' + r.nick + '</span>' + r.talk[sayIdx[key] % r.talk.length];
+  sayIdx[key]++;
+  b.classList.remove('show');
+  void b.offsetWidth;
+  b.classList.add('show');
+  b.closest('.pin').classList.add('saying');
+  sayShown = key;
+}
+function sayLoop(){
+  clearInterval(sayTimer);
+  if(!motionOn || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  sayTimer = setInterval(function(){
+    if(document.hidden) return;
+    sayTurn = (sayTurn + 1) % SAY_KEYS.length;
+    say(SAY_KEYS[sayTurn]);
+  }, 3800);
+}
+function sayFor(key){
+  if(!sayEls[key]) return;
+  sayTurn = SAY_KEYS.indexOf(key);
+  say(key);
+  sayLoop();
+}
 
 /* 스타일 / 움직임 토글 */
 var mapWrap = $('#mapWrap');
@@ -1050,7 +1122,10 @@ motionBtn.addEventListener('click', function(){
   mapWrap.classList.toggle('motion', motionOn);
   motionBtn.textContent = motionOn ? '✨ 움직임 ON' : '💤 움직임 OFF';
   motionBtn.classList.toggle('on', motionOn);
+  sayLoop();
 });
+say('chief');
+sayLoop();
 
 /* ── 회의실 ── */
 var brain = $('#brain');
