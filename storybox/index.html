@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>시간도둑 POV · 실화 제보함</title>
+<meta name="description" content="당신의 기막힌 실화를 50초 쇼츠로 만들어 드립니다. 로그인 없이 익명으로 1분 만에 제보하세요.">
+<meta name="theme-color" content="#0a0a0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="시간도둑 POV · 실화 제보함">
+<meta property="og:description" content="당신의 기막힌 실화를 50초 쇼츠로 만들어 드립니다. 로그인 없이 익명으로 1분 만에 제보하세요.">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏳</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --bg:#08080a;
+    --ink:#f4f1ec;
+    --ink-dim:#a6a1a0;
+    --ink-faint:#6f6a6c;
+    --line:rgba(255,255,255,.10);
+    --line-soft:rgba(255,255,255,.06);
+    --card:rgba(255,255,255,.035);
+    --ember:#ff6a3d;
+    --ember-2:#ffb347;
+    --ember-soft:rgba(255,106,61,.14);
+    --ok:#5fd39a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    letter-spacing:-.01em;
+    min-height:100vh;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* 배경: 아래에서 피어오르는 잔불 + 비네트 */
+  .glow{
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(120% 60% at 50% 108%, rgba(255,106,61,.20) 0%, rgba(255,106,61,.07) 35%, transparent 68%),
+      radial-gradient(70% 45% at 12% -8%, rgba(255,179,71,.10) 0%, transparent 60%),
+      radial-gradient(90% 60% at 100% 10%, rgba(120,90,255,.06) 0%, transparent 60%);
+  }
+  .grain{
+    position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.055;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .wrap{position:relative;z-index:2;max-width:600px;margin:0 auto;padding:0 20px 64px}
+
+  /* 상단 */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0 0}
+  .brand{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-weight:700;font-size:14.5px;letter-spacing:-.02em}
+  .brand .mark{
+    width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:14px;
+    background:linear-gradient(150deg,var(--ember),var(--ember-2));
+    box-shadow:0 6px 18px rgba(255,106,61,.28);
+  }
+  .tag{
+    font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--ember-2);
+    border:1px solid rgba(255,179,71,.32);border-radius:999px;padding:5px 10px;
+    background:rgba(255,179,71,.07);white-space:nowrap;
+  }
+
+  /* 히어로 */
+  .hero{padding:44px 0 30px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--ink-dim);
+    border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.03);
+    margin:0 0 20px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--ember);box-shadow:0 0 10px var(--ember);animation:pulse 2.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  h1{
+    margin:0 0 16px;
+    font-size:clamp(30px,8.6vw,42px);
+    line-height:1.24;
+    font-weight:800;
+    letter-spacing:-.045em;
+  }
+  h1 em{
+    font-style:normal;
+    background:linear-gradient(100deg,var(--ember) 0%,var(--ember-2) 55%,#ffe2a8 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    white-space:nowrap;
+  }
+  .lede{margin:0;color:var(--ink-dim);font-size:15.5px;line-height:1.75;letter-spacing:-.012em;word-break:keep-all}
+  .lede strong{color:#e8e2da;font-weight:600}
+
+  .steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+  .steps li{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-faint);font-weight:500}
+  .steps li b{color:var(--ink-dim);font-weight:600}
+  .steps li i{
+    font-style:normal;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;
+    font-size:10.5px;font-weight:700;color:var(--ember-2);background:rgba(255,179,71,.10);border:1px solid rgba(255,179,71,.22);
+  }
+  .steps .sep{color:rgba(255,255,255,.16);font-size:11px}
+
+  /* 폼 카드 */
+  form{
+    position:relative;
+    border:1px solid var(--line);
+    border-radius:22px;
+    background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018));
+    padding:24px 20px 22px;
+    box-shadow:0 24px 60px -30px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.05);
+    backdrop-filter:blur(8px);
+  }
+  .field{margin:0 0 24px}
+  .field:last-of-type{margin-bottom:20px}
+  .label{display:flex;align-items:baseline;gap:7px;margin:0 0 10px;font-size:14px;font-weight:700;letter-spacing:-.02em}
+  .label .opt{font-size:11.5px;font-weight:500;color:var(--ink-faint);letter-spacing:0}
+  .label .hint{margin-left:auto;font-size:11.5px;font-weight:500;color:var(--ink-faint);letter-spacing:0}
+
+  /* 분류 칩 */
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .chip{position:relative;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .chip input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  .chip span{
+    display:flex;align-items:center;gap:8px;
+    padding:13px 12px;border-radius:14px;
+    border:1px solid var(--line-soft);
+    background:rgba(255,255,255,.028);
+    font-size:13.5px;font-weight:600;letter-spacing:-.025em;color:#cfc9c4;
+    line-height:1.3;word-break:keep-all;
+    transition:border-color .18s ease,background .18s ease,color .18s ease,transform .18s ease;
+  }
+  .chip span .emo{font-size:16px;line-height:1;filter:saturate(1.05)}
+  .chip:active span{transform:scale(.975)}
+  .chip input:checked + span{
+    border-color:rgba(255,106,61,.62);
+    background:linear-gradient(160deg,rgba(255,106,61,.17),rgba(255,179,71,.06));
+    color:#fff;
+    box-shadow:0 0 0 3px rgba(255,106,61,.10), 0 10px 24px -14px rgba(255,106,61,.8);
+  }
+  .chip input:focus-visible + span{outline:2px solid var(--ember-2);outline-offset:2px}
+
+  /* 인풋 */
+  .input,textarea{
+    width:100%;appearance:none;
+    background:rgba(0,0,0,.32);
+    border:1px solid var(--line);
+    border-radius:14px;
+    color:var(--ink);
+    font:inherit;font-size:15px;
+    padding:13px 14px;
+    transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
+  }
+  .input::placeholder,textarea::placeholder{color:#6a6567;font-size:14.5px;letter-spacing:-.01em}
+  .input:focus,textarea:focus{
+    outline:none;border-color:rgba(255,106,61,.6);
+    background:rgba(0,0,0,.44);
+    box-shadow:0 0 0 3px rgba(255,106,61,.10);
+  }
+  textarea{min-height:172px;line-height:1.72;resize:vertical}
+  .count{display:block;text-align:right;margin-top:6px;font-size:11px;color:var(--ink-faint);letter-spacing:0}
+  .count.warn{color:var(--ember-2)}
+
+  /* 가명 */
+  .nick{display:flex;gap:8px}
+  .nick .input{flex:1;min-width:0}
+  .ghost-btn{
+    flex:none;appearance:none;cursor:pointer;
+    border:1px solid var(--line);background:rgba(255,255,255,.04);
+    color:var(--ink-dim);font:inherit;font-size:12.5px;font-weight:600;letter-spacing:-.01em;
+    border-radius:12px;padding:0 13px;white-space:nowrap;
+    transition:all .18s ease;
+  }
+  .ghost-btn:hover{color:#fff;border-color:rgba(255,255,255,.24)}
+  .ghost-btn.on{color:var(--ember-2);border-color:rgba(255,179,71,.45);background:rgba(255,179,71,.10)}
+
+  /* 동의 */
+  .consent{display:flex;gap:11px;align-items:flex-start;padding:15px 14px;border-radius:14px;border:1px solid var(--line-soft);background:rgba(255,255,255,.022);cursor:pointer}
+  .consent input{
+    appearance:none;flex:none;width:20px;height:20px;margin:1px 0 0;border-radius:6px;
+    border:1.5px solid rgba(255,255,255,.26);background:rgba(0,0,0,.3);
+    display:grid;place-items:center;cursor:pointer;transition:all .16s ease;
+  }
+  .consent input:checked{background:linear-gradient(150deg,var(--ember),var(--ember-2));border-color:transparent}
+  .consent input:checked::after{content:"";width:6px;height:11px;border:solid #1a0d06;border-width:0 2.2px 2.2px 0;transform:rotate(42deg) translate(-1px,-1px)}
+  .consent input:focus-visible{outline:2px solid var(--ember-2);outline-offset:2px}
+  .consent p{margin:0;font-size:12.8px;line-height:1.6;color:#bdb7b2;letter-spacing:-.015em;word-break:keep-all}
+  .consent p b{color:#ece6df;font-weight:600}
+
+  /* 제출 */
+  .submit{
+    width:100%;margin-top:18px;appearance:none;cursor:pointer;border:0;
+    border-radius:16px;padding:17px 20px;
+    font:inherit;font-size:16px;font-weight:800;letter-spacing:-.02em;color:#1b0c05;
+    background:linear-gradient(100deg,var(--ember) 0%,#ff8a4c 45%,var(--ember-2) 100%);
+    box-shadow:0 14px 34px -12px rgba(255,106,61,.66), inset 0 1px 0 rgba(255,255,255,.4);
+    transition:transform .14s ease,box-shadow .2s ease,filter .2s ease;
+  }
+  .submit:active{transform:translateY(1px) scale(.994)}
+  .submit:disabled{filter:grayscale(.35) brightness(.85);cursor:default;box-shadow:none}
+  .submit .arrow{display:inline-block;margin-left:4px;transition:transform .2s ease}
+  .submit:not(:disabled):hover .arrow{transform:translateX(3px)}
+  .under{margin:12px 2px 0;text-align:center;font-size:11.8px;color:var(--ink-faint);letter-spacing:-.01em;word-break:keep-all}
+
+  .err{
+    display:none;margin:12px 0 0;padding:11px 13px;border-radius:12px;
+    background:rgba(255,106,61,.12);border:1px solid rgba(255,106,61,.34);
+    color:#ffcbb8;font-size:12.8px;line-height:1.5;letter-spacing:-.01em;
+  }
+  .err.show{display:block}
+  .field.invalid .input,.field.invalid textarea{border-color:rgba(255,106,61,.55)}
+
+  /* 하단 안내 */
+  .note{
+    display:flex;gap:10px;margin:20px 2px 0;padding:13px 14px;border-radius:14px;
+    border:1px dashed rgba(255,255,255,.10);background:rgba(255,255,255,.015);
+    font-size:11.8px;line-height:1.6;color:var(--ink-faint);letter-spacing:-.01em;word-break:keep-all;
+  }
+  .note b{color:var(--ink-dim);font-weight:600}
+  .fallback{margin:14px 0 0;text-align:center;font-size:11.5px;color:#575255;letter-spacing:-.01em}
+  .fallback a{color:#8d8784;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:1px}
+  .fallback a:hover{color:#d8d2cc}
+
+  footer{margin-top:44px;text-align:center}
+  footer .f-line{font-size:11.5px;color:#575255;letter-spacing:.01em}
+  footer a{color:var(--ink-dim);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:1px}
+  footer a:hover{color:#fff}
+
+  /* 완료 화면 */
+  .done{
+    position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:32px 24px;text-align:center;
+    background:
+      radial-gradient(90% 55% at 50% 100%, rgba(255,106,61,.22) 0%, transparent 62%),
+      radial-gradient(70% 45% at 50% 0%, rgba(255,179,71,.12) 0%, transparent 60%),
+      #08080a;
+    opacity:0;pointer-events:none;transition:opacity .45s ease;
+  }
+  .done.show{opacity:1;pointer-events:auto}
+  .done .inner{max-width:420px;width:100%;transform:translateY(14px);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+  .done.show .inner{transform:translateY(0)}
+  .check{
+    width:84px;height:84px;margin:0 auto 26px;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 35% 30%,rgba(255,179,71,.22),rgba(255,106,61,.10));
+    border:1px solid rgba(255,179,71,.34);
+    box-shadow:0 0 0 12px rgba(255,106,61,.045), 0 20px 50px -18px rgba(255,106,61,.5);
+  }
+  .check svg{width:38px;height:38px;overflow:visible}
+  .check path{
+    fill:none;stroke:url(#g);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:44;stroke-dashoffset:44;
+  }
+  .done.show .check path{animation:draw .55s .25s cubic-bezier(.4,0,.2,1) forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .done h2{margin:0 0 14px;font-size:clamp(24px,6.6vw,30px);font-weight:800;letter-spacing:-.04em;line-height:1.3}
+  .done .msg{margin:0 0 30px;color:#c3bdb8;font-size:14.5px;line-height:1.8;letter-spacing:-.015em;word-break:keep-all}
+  .done .msg b{color:#f0e9e1;font-weight:700}
+  .yt{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;
+    padding:16px 20px;border-radius:15px;text-decoration:none;
+    background:linear-gradient(100deg,#ff3d3d,#ff6b3d);color:#fff;
+    font-size:15px;font-weight:800;letter-spacing:-.02em;
+    box-shadow:0 16px 36px -14px rgba(255,61,61,.7), inset 0 1px 0 rgba(255,255,255,.28);
+    transition:transform .14s ease;
+  }
+  .yt:active{transform:scale(.99)}
+  .again{
+    display:block;width:100%;margin-top:11px;padding:14px;border-radius:14px;
+    background:transparent;border:1px solid rgba(255,255,255,.14);color:var(--ink-dim);
+    font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;
+  }
+  .again:hover{color:#fff;border-color:rgba(255,255,255,.28)}
+
+  @media (max-width:380px){
+    .wrap{padding:0 15px 56px}
+    form{padding:20px 15px 18px;border-radius:19px}
+    .chips{grid-template-columns:1fr;gap:8px}
+    .chip span{padding:12px}
+    .label{font-size:13.2px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="https://www.youtube.com/@timethief_pov" target="_blank" rel="noopener">
+      <span class="mark" aria-hidden="true">⏳</span>
+      <span>시간도둑 POV</span>
+    </a>
+    <span class="tag">실화 제보함</span>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>익명 제보 · 로그인 없이 1분</p>
+    <h1>당신의 그 실화,<br><em>50초 쇼츠</em>로<br>만들어 드려요</h1>
+    <p class="lede">
+      지하철에서 본 그 장면, 가족끼리 오간 그 한마디,<br>
+      아직도 마음에 남은 그날 일.<br>
+      <strong>가명으로 각색해서 50초 영상으로 다시 꺼내 드립니다.</strong>
+    </p>
+    <ul class="steps">
+      <li><i>1</i><b>사연 쓰기</b></li>
+      <li class="sep" aria-hidden="true">›</li>
+      <li><i>2</i><b>가명으로 각색</b></li>
+      <li class="sep" aria-hidden="true">›</li>
+      <li><i>3</i><b>쇼츠로 공개</b></li>
+    </ul>
+  </section>
+
+  <form id="storyForm" method="POST" action="#" novalidate>
+    <p hidden aria-hidden="true"><label>채우지 마세요 <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+    <div class="field" id="f-category">
+      <p class="label">어떤 이야기인가요? <span class="opt">하나만 골라 주세요</span></p>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="category" value="속 시원한 사이다"><span><span class="emo">🔥</span>속 시원한 사이다</span></label>
+        <label class="chip"><input type="radio" name="category" value="눈물 쏙 감동 실화"><span><span class="emo">😭</span>눈물 쏙 감동 실화</span></label>
+        <label class="chip"><input type="radio" name="category" value="황당·반전 썰"><span><span class="emo">🤯</span>황당·반전 썰</span></label>
+        <label class="chip"><input type="radio" name="category" value="가족·부부·연애"><span><span class="emo">💔</span>가족·부부·연애</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <p class="label">한 줄 제목 <span class="opt">선택</span></p>
+      <input class="input" type="text" name="title" id="title" maxlength="60" placeholder="예: 장모님 한마디에 조용해진 식탁" autocomplete="off">
+    </div>
+
+    <div class="field" id="f-story">
+      <p class="label">사연 내용 <span class="hint">구체적일수록 좋아요</span></p>
+      <textarea name="story" id="story" maxlength="1200" placeholder="그날 상황, 오갔던 말 한마디, 마지막 반전까지 편하게 적어 주세요.
+
+예) 시댁 식사 자리였어요. 다들 웃고 있었는데 갑자기…
+그 말을 듣고 나서 제가 한 행동은…" required></textarea>
+      <span class="count" id="count">0 / 1200</span>
+    </div>
+
+    <div class="field">
+      <p class="label">쇼츠에 쓸 가명 <span class="opt">선택</span></p>
+      <div class="nick">
+        <input class="input" type="text" name="nickname" id="nickname" maxlength="20" placeholder="예: 골프치는 엄마" autocomplete="off">
+        <button type="button" class="ghost-btn" id="anonBtn">완전 익명</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="consent" for="consent">
+        <input type="checkbox" name="consent" id="consent" value="동의함" required>
+        <p><b>유튜브 쇼츠 각색·제작에 동의합니다</b><br>(개인정보·실명은 모두 가명으로 각색됩니다)</p>
+      </label>
+    </div>
+
+    <p class="err" id="err" role="alert"></p>
+
+    <button type="submit" class="submit" id="submitBtn">사연 보내기<span class="arrow" aria-hidden="true">→</span></button>
+    <p class="under">제출하면 바로 접수됩니다 · 채택되면 영상으로 찾아뵐게요</p>
+  </form>
+
+  <p class="note">
+    <span aria-hidden="true">🔒</span>
+    <span>적어 주신 내용은 <b>「시간도둑 POV」 쇼츠 제작</b>에만 씁니다. 실명·연락처 같은 개인정보는 영상에 쓰지 않고, 필요하면 가명으로 바꿔서 각색해요.</span>
+  </p>
+
+  <p class="fallback">전송이 계속 안 되면 <a href="https://docs.google.com/forms/d/e/1FAIpQLScZLkMtXGkxgPFetbJHslyjUsnM7UUnB_bEpC1cRcnQPAbgig/viewform" target="_blank" rel="noopener">구글 설문지로 바로 보내기</a></p>
+
+  <footer>
+    <p class="f-line">시간도둑 POV · 매일 저녁 6시<br><a href="https://www.youtube.com/@timethief_pov" target="_blank" rel="noopener">youtube.com/@timethief_pov</a></p>
+  </footer>
+</div>
+
+<!-- 접수 완료 -->
+<div class="done" id="done" role="dialog" aria-modal="true" aria-labelledby="doneTitle" aria-hidden="true">
+  <div class="inner">
+    <div class="check" aria-hidden="true">
+      <svg viewBox="0 0 40 40">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ff6a3d"/>
+          </linearGradient>
+        </defs>
+        <path d="M10 21.2 L17.2 28.2 L30.2 13.2"/>
+      </svg>
+    </div>
+    <h2 id="doneTitle">제보 감사해요!</h2>
+    <p class="msg">채택되면 <b>「시간도둑 POV」</b> 쇼츠로 찾아뵙겠습니다.<br>구독해 두시면 놓치지 않아요!</p>
+    <a class="yt" href="https://www.youtube.com/@timethief_pov?sub_confirmation=1" target="_blank" rel="noopener">
+      <span aria-hidden="true">▶</span> 시간도둑 POV 구독하러 가기
+    </a>
+    <button type="button" class="again" id="againBtn">한 편 더 보내기</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var form = document.getElementById('storyForm');
+  var story = document.getElementById('story');
+  var count = document.getElementById('count');
+  var consent = document.getElementById('consent');
+  var err = document.getElementById('err');
+  var btn = document.getElementById('submitBtn');
+  var done = document.getElementById('done');
+  var anonBtn = document.getElementById('anonBtn');
+  var nick = document.getElementById('nickname');
+
+  story.addEventListener('input', function(){
+    var n = story.value.length;
+    count.textContent = n + ' / 1200';
+    count.classList.toggle('warn', n > 0 && n < 30);
+    clearInvalid('f-story');
+  });
+
+  document.querySelectorAll('input[name="category"]').forEach(function(r){
+    r.addEventListener('change', function(){ clearInvalid('f-category'); });
+  });
+  consent.addEventListener('change', function(){ hideErr(); });
+  nick.addEventListener('input', function(){
+    anonBtn.classList.toggle('on', nick.value.trim() === '익명');
+  });
+
+  anonBtn.addEventListener('click', function(){
+    nick.value = '익명';
+    anonBtn.classList.add('on');
+    nick.focus();
+  });
+
+  function clearInvalid(id){ var el = document.getElementById(id); if(el) el.classList.remove('invalid'); hideErr(); }
+  function showErr(msg){ err.textContent = msg; err.classList.add('show'); }
+  function hideErr(){ err.classList.remove('show'); }
+
+  function pickCategory(){
+    var c = form.querySelector('input[name="category"]:checked');
+    return c ? c.value : '';
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    hideErr();
+    if(!pickCategory()){
+      document.getElementById('f-category').classList.add('invalid');
+      showErr('사연 종류를 하나 골라 주세요.');
+      document.getElementById('f-category').scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+    if(story.value.trim().length < 20){
+      document.getElementById('f-story').classList.add('invalid');
+      showErr('사연을 조금만 더 적어 주세요. (20자 이상)');
+      story.focus();
+      return;
+    }
+    if(!consent.checked){
+      showErr('쇼츠 각색·제작 동의에 체크해 주세요.');
+      consent.focus();
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = '보내는 중…';
+
+    var fd = new FormData(form);
+    if(String(fd.get('bot-field') || '').trim() !== ''){ return; } // 스팸 봇
+
+    // 구글 설문지 응답 엔드포인트로 전송 (사연은 민경님 구글 드라이브에 저장됩니다)
+    var body = new URLSearchParams({
+      'entry.1040412085': String(fd.get('category') || ''),
+      'entry.1588568183': String(fd.get('title') || '').trim(),
+      'entry.133777944': String(fd.get('story') || '').trim(),
+      'entry.1886736915': String(fd.get('nickname') || '').trim(),
+      'entry.1195802093': fd.get('consent') ? '동의합니다' : ''
+    }).toString();
+
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 15000);
+
+    fetch('https://docs.google.com/forms/d/e/1FAIpQLScZLkMtXGkxgPFetbJHslyjUsnM7UUnB_bEpC1cRcnQPAbgig/formResponse', {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'},
+      body: body,
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(){
+      clearTimeout(timer);
+      finish();
+    }).catch(function(){
+      clearTimeout(timer);
+      btn.disabled = false;
+      btn.innerHTML = '사연 보내기<span class="arrow" aria-hidden="true">→</span>';
+      showErr('전송이 확인되지 않았어요. 다시 한 번 눌러 주세요. 계속 안 되면 아래 「구글 설문지로 바로 보내기」를 써 주세요.');
+    });
+  });
+
+  function finish(){
+    done.classList.add('show');
+    done.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  document.getElementById('againBtn').addEventListener('click', function(){
+    form.reset();
+    count.textContent = '0 / 1200';
+    anonBtn.classList.remove('on');
+    btn.disabled = false;
+    btn.innerHTML = '사연 보내기<span class="arrow" aria-hidden="true">→</span>';
+    done.classList.remove('show');
+    done.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    window.scrollTo({top: 0, behavior:'smooth'});
+  });
+
+})();
+</script>
+</body>
+</html>
