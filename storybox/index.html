@@ -480,7 +480,12 @@
     btn.textContent = '보내는 중…';
 
     var fd = new FormData(form);
-    if(String(fd.get('bot-field') || '').trim() !== ''){ return; } // 스팸 봇
+    if(String(fd.get('bot-field') || '').trim() !== ''){ // 스팸 봇
+      btn.disabled = false;
+      btn.innerHTML = '사연 보내기<span class="arrow" aria-hidden="true">→</span>';
+      showErr('전송하지 못했어요. 잠시 후 다시 한 번 눌러 주세요.');
+      return;
+    }
 
     // 구글 설문지 응답 엔드포인트로 전송 (사연은 민경님 구글 드라이브에 저장됩니다)
     var body = new URLSearchParams({
