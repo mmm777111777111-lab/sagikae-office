@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="1편 촬영 도우미">
+<meta name="apple-mobile-web-app-title" content="폰나들이 촬영 도우미">
 <meta name="theme-color" content="#17553a">
-<title>폰나들이 1편 촬영 도우미</title>
+<title>폰나들이 촬영 도우미 (1·2·3편)</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%B1%3C/text%3E%3C/svg%3E">
 <style>
   :root{
@@ -32,7 +32,7 @@
 
   /* ---------- 상단 ---------- */
   .topbar{
-    position:-webkit-sticky; position:sticky; top:0; z-index:40;
+    position:-webkit-sticky; position:sticky; top:0; z-index:50;
     background:var(--g800); color:#fff;
     padding:8px max(14px, env(safe-area-inset-left)) 8px max(14px, env(safe-area-inset-right));
   }
@@ -47,9 +47,24 @@
   }
   .yakbtn:active{background:#f0c000;}
 
-  /* ---------- 탭 ---------- */
+  /* ---------- 편 선택 ---------- */
+  .eps{
+    position:-webkit-sticky; position:sticky; top:0; z-index:45;
+    background:var(--g900); padding:0 max(10px, env(safe-area-inset-left)) 0 max(10px, env(safe-area-inset-right));
+  }
+  .eps .in{max-width:940px; margin:0 auto; display:-webkit-box; display:flex;}
+  .ep{
+    -webkit-box-flex:1; flex:1; min-width:0; min-height:58px; padding:4px 4px 6px;
+    border:0; background:transparent; color:#bfe3cd; font-family:inherit; cursor:pointer;
+    font-size:17px; font-weight:900; line-height:1.15; letter-spacing:-.02em;
+    border-bottom:4px solid transparent;
+  }
+  .ep small{display:block; font-size:12px; font-weight:700; opacity:.85; margin-top:2px;}
+  .ep.on{color:#fff; background:rgba(255,255,255,.10); border-bottom-color:var(--sun);}
+
+  /* ---------- 하위 탭 ---------- */
   .tabs{
-    position:-webkit-sticky; position:sticky; top:62px; z-index:35;
+    position:-webkit-sticky; position:sticky; top:0; z-index:40;
     background:#f1f7f3; border-bottom:1px solid var(--line);
     padding:7px max(10px, env(safe-area-inset-left)) 7px max(10px, env(safe-area-inset-right));
   }
@@ -70,7 +85,7 @@
   .card{background:#fff; border:2px solid var(--line); border-radius:16px; padding:16px 14px; margin-bottom:14px;}
   .lead{font-size:17px; font-weight:800; color:var(--g800); margin:0 0 10px;}
 
-  /* ---------- 탭1 규칙 ---------- */
+  /* ---------- 규칙 ---------- */
   .rules{background:var(--g50); border-color:#c9e2d4;}
   .rules ul{list-style:none; margin:0; padding:0;}
   .rules li{position:relative; padding:9px 0 9px 34px; font-size:18px; line-height:1.45; border-top:1px dashed #cfe4d8;}
@@ -79,7 +94,7 @@
   .rules li:first-child:before{top:-1px;}
   .rules b{color:var(--g900);}
 
-  /* ---------- 탭1 구간 ---------- */
+  /* ---------- 구간 ---------- */
   .sect{border:2px solid var(--line); border-radius:18px; margin-bottom:14px; overflow:hidden; background:#fff;}
   .sect h2{
     margin:0; padding:12px 14px; font-size:20px; line-height:1.35; letter-spacing:-.02em;
@@ -117,9 +132,9 @@
   .reset{border:2px solid var(--line); background:#fff; color:var(--g800); border-radius:12px;
          min-height:44px; padding:0 14px; font:inherit; font-size:15px; font-weight:800; font-family:inherit; cursor:pointer;}
 
-  /* ---------- 탭2 대본 ---------- */
+  /* ---------- 대본 ---------- */
   .scriptbar{
-    position:-webkit-sticky; position:sticky; top:125px; z-index:30;
+    position:-webkit-sticky; position:sticky; top:0; z-index:30;
     background:#fff; border-bottom:2px solid var(--line); padding:8px 0;
   }
   .scriptbar .in{max-width:940px; margin:0 auto; padding:0 14px;
@@ -150,13 +165,23 @@
   .legend p{margin:0; font-size:16px; font-weight:700; color:var(--ink2); line-height:1.6;}
   .legend b{color:var(--g900);}
 
-  /* ---------- 탭3 ---------- */
+  /* ---------- 자료 탭 ---------- */
   .bigyak{
     display:block; width:100%; min-height:86px; border-radius:18px; border:0;
     background:var(--sun); color:#2c2000; font:inherit; font-size:24px; font-weight:900;
     font-family:inherit; cursor:pointer; box-shadow:0 5px 0 #e0b800;
   }
+  .bigyak.alt{background:#ffd9c2; box-shadow:0 5px 0 #e8a880; color:#5a2400;}
   .bigyak small{display:block; font-size:15px; font-weight:800; opacity:.75; margin-top:2px;}
+  .bigsub{
+    display:block; width:100%; min-height:74px; border-radius:16px; border:2px solid var(--line);
+    background:#fff; color:var(--g800); font:inherit; font-size:19px; font-weight:900;
+    font-family:inherit; cursor:pointer;
+  }
+  .bigsub small{display:block; font-size:14px; font-weight:700; opacity:.7; margin-top:2px;}
+  .two{display:-webkit-box; display:flex; -webkit-box-pack:justify; justify-content:space-between;}
+  .two > *{-webkit-box-flex:1; flex:1; min-width:0;}
+  .two > * + *{margin-left:10px;}
   .tipbox{background:#fffdf2; border:2px solid #f4d97a; border-radius:14px; padding:13px 14px; margin-top:14px;}
   .tipbox p{margin:0; font-size:18px; font-weight:700; line-height:1.55;}
   .tipbox b{color:#7a5c00;}
@@ -167,21 +192,30 @@
   .warnline{background:#fff2f0; border:2px solid #f3c0b8; border-radius:14px; padding:12px 14px; margin-top:12px;}
   .warnline p{margin:0; font-size:18px; font-weight:800; color:#8f2b1e; line-height:1.5;}
 
-  /* ---------- 전체화면 약봉투 ---------- */
+  /* ---------- 전체화면 ---------- */
   .overlay{
     position:fixed; top:0; right:0; bottom:0; left:0; z-index:100; background:#fff;
   }
   .overlay .pic{
-    position:absolute; top:0; right:0; bottom:0; left:0;
-    background:#fff url("yakbongtu.png") no-repeat center center;
+    position:absolute; top:64px; right:0; bottom:0; left:0;
+    background:#fff no-repeat center center;
     background-size:contain;
   }
   .ovclose{
-    position:absolute; top:14px; right:14px; z-index:2;
-    min-height:56px; padding:0 22px; border:0; border-radius:14px;
+    position:absolute; top:10px; right:10px; z-index:3;
+    min-height:52px; padding:0 20px; border:0; border-radius:14px;
     background:rgba(23,85,58,.92); color:#fff; font:inherit; font-size:19px; font-weight:900;
     font-family:inherit; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.25);
   }
+  .ovsw{
+    position:absolute; top:10px; left:10px; z-index:3; display:-webkit-box; display:flex;
+    background:#eef5f1; border-radius:14px; padding:4px;
+  }
+  .ovsw button{
+    border:0; background:transparent; color:var(--g800); font-family:inherit; cursor:pointer;
+    min-height:44px; padding:0 14px; border-radius:11px; font-size:16px; font-weight:900;
+  }
+  .ovsw button.on{background:var(--g700); color:#fff;}
   .novscroll{overflow:hidden; position:fixed; width:100%; height:100%;}
 
   footer{padding:10px 0 20px; text-align:center; font-size:13px; color:#8b9a92;}
@@ -189,9 +223,13 @@
   @media (max-width:520px){
     .topbar .ttl{font-size:14px;}
     .yakbtn{font-size:14px; padding:0 10px;}
+    .ep{font-size:15px;}
     .tab{font-size:14px;}
     ol.steps .tx{font-size:19px;}
-    .tabs{top:58px;}
+    .bigyak{font-size:20px;}
+    .bigsub{font-size:17px;}
+    .two{display:block;}
+    .two > * + *{margin-left:0; margin-top:10px;}
   }
 </style>
 </head>
@@ -199,25 +237,35 @@
 
 <div class="topbar">
   <div class="in">
-    <div class="ttl">폰나들이 1편 · 촬영 도우미<small>약봉투 · 수입과자 · 수상한 문자</small></div>
-    <button type="button" class="yakbtn" id="yakTop">💊 약봉투 크게 띄우기</button>
+    <div class="ttl" id="ttl">폰나들이 1편 · 촬영 도우미<small id="ttlSub">약봉투 · 수입과자 · 수상한 문자</small></div>
+    <button type="button" class="yakbtn" id="bigBtn" data-act="yak">💊 약봉투 크게 띄우기</button>
   </div>
 </div>
 
+<nav class="eps">
+  <div class="in" role="tablist" aria-label="편 선택">
+    <button type="button" class="ep on" data-ep="1">1편<small>기초 3가지</small></button>
+    <button type="button" class="ep" data-ep="2">2편<small>세탁기·보일러</small></button>
+    <button type="button" class="ep" data-ep="3">3편<small>새 홈택스</small></button>
+  </div>
+</nav>
+
 <nav class="tabs">
-  <div class="in" role="tablist">
-    <button type="button" class="tab on" role="tab" id="tab1" data-p="1" aria-selected="true" aria-controls="pane1"><span class="no">①</span> 손 순서표</button>
-    <button type="button" class="tab" role="tab" id="tab2" data-p="2" aria-selected="false" aria-controls="pane2"><span class="no">②</span> 큰 글씨 대본</button>
-    <button type="button" class="tab" role="tab" id="tab3" data-p="3" aria-selected="false" aria-controls="pane3"><span class="no">③</span> 약봉투 · 문자</button>
+  <div class="in" role="tablist" aria-label="화면 선택">
+    <button type="button" class="tab on" data-p="1" aria-selected="true"><span class="no">①</span> <span class="lb">손 순서표</span></button>
+    <button type="button" class="tab" data-p="2" aria-selected="false"><span class="no">②</span> <span class="lb">큰 글씨 대본</span></button>
+    <button type="button" class="tab" data-p="3" aria-selected="false"><span class="no">③</span> <span class="lb" id="lb3">약봉투 · 문자</span></button>
   </div>
 </nav>
 
 <main class="wrap">
 
-<!-- ================= 탭 1 ================= -->
-<section class="pane" id="pane1" role="tabpanel" aria-labelledby="tab1">
+<!-- ================= 1편 ================= -->
+<div class="epwrap" id="ep1" hidden>
+<!-- ---------- 탭 1 : 손 순서표 ---------- -->
+<section class="pane p1" role="tabpanel">
   <div class="card rules">
-    <p class="lead">🎬 무음 화면 녹화용 — 이 네 가지만 지키면 됩니다</p>
+    <p class="lead">🎬 촬영 전 — 이 네가지만 지키면 됩니다</p>
     <ul>
       <li>톡 하고 나면 <b>손 떼고 3초 멈추기</b> — 시청자가 따라 할 시간입니다.</li>
       <li>실수하면 <b>홈으로 → 3초 쉬고 → 그 단계 처음부터</b>. 끄지 말고 이어서 찍어도 됩니다.</li>
@@ -227,94 +275,94 @@
   </div>
 
   <div class="bar">
-    <span class="cnt" id="cnt">체크 0 / 40</span>
-    <button type="button" class="reset" id="resetChecks">체크 모두 지우기</button>
+    <span class="cnt" data-cnt="1">체크 0 / 40</span>
+    <button type="button" class="reset" data-reset="1">체크 모두 지우기</button>
   </div>
 
 <section class="sect">
 <h2><span class="gb">1구간</span> 제미나이 열기 (여는 방법 2가지) <small>0:50 ~ 2:20</small></h2>
 <ol class="steps">
-<li><label><input type="checkbox" data-k="s1-1" aria-label="1구간 1단계"><span class="n">1</span><span class="tx">홈 화면에서 <b>알록달록한 별 모양(Gemini)</b> 아이콘 톡</span></label></li>
-<li><label><input type="checkbox" data-k="s1-2" aria-label="1구간 2단계"><span class="n">2</span><span class="tx">안 보이면 → 화면 <b>아래에서 위로 쓸기</b> → 맨 위 검색창에 <b>제미나이</b></span></label></li>
-<li><label><input type="checkbox" data-k="s1-3" aria-label="1구간 3단계"><span class="n">3</span><span class="tx">처음 열 때 안내 화면이 나오면 → <b>아래쪽 파란 버튼</b> 계속 톡</span></label></li>
-<li><label><input type="checkbox" data-k="s1-4" aria-label="1구간 4단계"><span class="n">4</span><span class="tx">옆(전원) 버튼 <b>1초 꾹</b> → 제미나이 열림 (전원 끄기 화면 뜨면 빈 곳 톡)</span></label></li>
-<li><label><input type="checkbox" data-k="s1-5" aria-label="1구간 5단계"><span class="n">5</span><span class="tx">안 열리면 → 설정 → <b>측면 버튼</b> 검색 → 길게 누르기 → 디지털 어시스턴트 → 톱니바퀴 → <b>Google</b></span></label></li>
-<li><label><input type="checkbox" data-k="s1-6" aria-label="1구간 6단계"><span class="n">6</span><span class="tx">제미나이 첫 화면이 나오면 <b>손 떼고 3초 멈춤</b></span></label></li>
+<li><label><input type="checkbox" data-k="s1-1" aria-label="1편 1구간 1단계"><span class="n">1</span><span class="tx">홈 화면에서 <b>알록달록한 별 모양(Gemini)</b> 아이콘 톡</span></label></li>
+<li><label><input type="checkbox" data-k="s1-2" aria-label="1편 1구간 2단계"><span class="n">2</span><span class="tx">안 보이면 → 화면 <b>아래에서 위로 쓸기</b> → 맨 위 검색창에 <b>제미나이</b></span></label></li>
+<li><label><input type="checkbox" data-k="s1-3" aria-label="1편 1구간 3단계"><span class="n">3</span><span class="tx">처음 열 때 안내 화면이 나오면 → <b>아래쪽 파란 버튼</b> 계속 톡</span></label></li>
+<li><label><input type="checkbox" data-k="s1-4" aria-label="1편 1구간 4단계"><span class="n">4</span><span class="tx">옆(전원) 버튼 <b>1초 꾹</b> → 제미나이 열림 (전원 끄기 화면 뜨면 빈 곳 톡)</span></label></li>
+<li><label><input type="checkbox" data-k="s1-5" aria-label="1편 1구간 5단계"><span class="n">5</span><span class="tx">안 열리면 → 설정 → <b>측면 버튼</b> 검색 → 길게 누르기 → 디지털 어시스턴트 → 톱니바퀴 → <b>Google</b></span></label></li>
+<li><label><input type="checkbox" data-k="s1-6" aria-label="1편 1구간 6단계"><span class="n">6</span><span class="tx">제미나이 첫 화면이 나오면 <b>손 떼고 3초 멈춤</b></span></label></li>
 </ol></section>
 <section class="sect">
 <h2><span class="gb">2구간</span> ① 약봉투 → 소리로 듣기 <small>2:20 ~ 5:10</small></h2>
 <ol class="steps">
-<li><label><input type="checkbox" data-k="s2-1" aria-label="2구간 1단계"><span class="n">1</span><span class="tx">아이패드에 <b>가상 약봉투</b> 띄워 두기 (인쇄본이면 더 선명)</span></label></li>
-<li><label><input type="checkbox" data-k="s2-2" aria-label="2구간 2단계"><span class="n">2</span><span class="tx">제미나이 <b>글자칸 왼쪽 동그란 ＋</b> 톡</span></label></li>
-<li><label><input type="checkbox" data-k="s2-3" aria-label="2구간 3단계"><span class="n">3</span><span class="tx"><b>카메라</b> 톡</span></label></li>
-<li><label><input type="checkbox" data-k="s2-4" aria-label="2구간 4단계"><span class="n">4</span><span class="tx">(처음이면) 카메라 권한 창 → <b>앱 사용 중에만 허용</b> 톡</span></label></li>
-<li><label><input type="checkbox" data-k="s2-5" aria-label="2구간 5단계"><span class="n">5</span><span class="tx">봉투를 밝은 곳에 두고 <b>화면 가운데 맞춰 촬영</b> 톡 · 팔꿈치를 탁자에</span></label></li>
-<li><label><input type="checkbox" data-k="s2-6" aria-label="2구간 6단계"><span class="n">6</span><span class="tx">사진이 글자칸에 <b>딱 붙었는지</b> 확인 → 안 붙었으면 <b>사진 아래 버튼</b> 한 번 더</span></label></li>
-<li><label><input type="checkbox" data-k="s2-7" aria-label="2구간 7단계"><span class="n">7</span><span class="tx">오른쪽 <b>마이크</b> 톡 (옆 물결 모양은 ❌ 오늘 안 씀)</span></label></li>
-<li><label><input type="checkbox" data-k="s2-8" aria-label="2구간 8단계"><span class="n">8</span><span class="tx">(처음이면) 마이크 권한 창 → <b>앱 사용 중에만 허용</b> 톡</span></label></li>
-<li><label><input type="checkbox" data-k="s2-9" aria-label="2구간 9단계"><span class="n">9</span><span class="tx">말하기: <b>봉투에 적힌 것만, 약 이름이랑 하루에 몇 번 몇 알 먹는지 짧게 읽어 줘.</b></span></label></li>
-<li><label><input type="checkbox" data-k="s2-10" aria-label="2구간 10단계"><span class="n">10</span><span class="tx">말 끝나면 <b>보내기</b> 톡 (저절로 넘어가면 그냥 기다리기)</span></label></li>
-<li><label><input type="checkbox" data-k="s2-11" aria-label="2구간 11단계"><span class="n">11</span><span class="tx">답 나오면 <b>읽지 말고 기다리기</b> — 소리로 읽어 줍니다</span></label></li>
-<li><label><input type="checkbox" data-k="s2-12" aria-label="2구간 12단계"><span class="n">12</span><span class="tx">소리 안 나오면 → 답변 아래 <b>스피커</b> 톡 (소리는 옆 볼륨 키우기)</span></label></li>
-<li><label><input type="checkbox" data-k="s2-13" aria-label="2구간 13단계"><span class="n">13</span><span class="tx">봉투의 <b>하루 3회 · 1회 1정</b>과 답변 숫자 <b>눈으로 맞춰 보기</b></span></label></li>
-<li><label><input type="checkbox" data-k="s2-14" aria-label="2구간 14단계"><span class="n">14</span><span class="tx"><b>손 떼고 3초 멈춤</b></span></label></li>
+<li><label><input type="checkbox" data-k="s2-1" aria-label="1편 2구간 1단계"><span class="n">1</span><span class="tx">아이패드에 <b>가상 약봉투</b> 띄워 두기 (상단 💊 버튼 · 인쇄본이면 더 선명)</span></label></li>
+<li><label><input type="checkbox" data-k="s2-2" aria-label="1편 2구간 2단계"><span class="n">2</span><span class="tx">제미나이 <b>글자칸 왼쪽 동그란 ＋</b> 톡</span></label></li>
+<li><label><input type="checkbox" data-k="s2-3" aria-label="1편 2구간 3단계"><span class="n">3</span><span class="tx"><b>카메라</b> 톡</span></label></li>
+<li><label><input type="checkbox" data-k="s2-4" aria-label="1편 2구간 4단계"><span class="n">4</span><span class="tx">(처음이면) 카메라 권한 창 → <b>앱 사용 중에만 허용</b> 톡</span></label></li>
+<li><label><input type="checkbox" data-k="s2-5" aria-label="1편 2구간 5단계"><span class="n">5</span><span class="tx">봉투를 밝은 곳에 두고 <b>화면 가운데 맞춰 촬영</b> 톡 · 팔꿈치를 탁자에</span></label></li>
+<li><label><input type="checkbox" data-k="s2-6" aria-label="1편 2구간 6단계"><span class="n">6</span><span class="tx">사진이 글자칸에 <b>딱 붙었는지</b> 확인 → 안 붙었으면 <b>사진 아래 버튼</b> 한 번 더</span></label></li>
+<li><label><input type="checkbox" data-k="s2-7" aria-label="1편 2구간 7단계"><span class="n">7</span><span class="tx">오른쪽 <b>마이크</b> 톡 (옆 물결 모양은 ❌ 오늘 안 씀)</span></label></li>
+<li><label><input type="checkbox" data-k="s2-8" aria-label="1편 2구간 8단계"><span class="n">8</span><span class="tx">(처음이면) 마이크 권한 창 → <b>앱 사용 중에만 허용</b> 톡</span></label></li>
+<li><label><input type="checkbox" data-k="s2-9" aria-label="1편 2구간 9단계"><span class="n">9</span><span class="tx">말하기: <b>봉투에 적힌 것만, 약 이름이랑 하루에 몇 번 몇 알 먹는지 짧게 읽어 줘.</b></span></label></li>
+<li><label><input type="checkbox" data-k="s2-10" aria-label="1편 2구간 10단계"><span class="n">10</span><span class="tx">말 끝나면 <b>보내기</b> 톡 (저절로 넘어가면 그냥 기다리기)</span></label></li>
+<li><label><input type="checkbox" data-k="s2-11" aria-label="1편 2구간 11단계"><span class="n">11</span><span class="tx">답 나오면 <b>읽지 말고 기다리기</b> — 소리로 읽어 줍니다</span></label></li>
+<li><label><input type="checkbox" data-k="s2-12" aria-label="1편 2구간 12단계"><span class="n">12</span><span class="tx">소리 안 나오면 → 답변 아래 <b>스피커</b> 톡 (소리는 옆 볼륨 키우기)</span></label></li>
+<li><label><input type="checkbox" data-k="s2-13" aria-label="1편 2구간 13단계"><span class="n">13</span><span class="tx">봉투의 <b>하루 3회 · 1회 1정</b>과 답변 숫자 <b>눈으로 맞춰 보기</b></span></label></li>
+<li><label><input type="checkbox" data-k="s2-14" aria-label="1편 2구간 14단계"><span class="n">14</span><span class="tx"><b>손 떼고 3초 멈춤</b></span></label></li>
 </ol></section>
 <section class="sect">
 <h2><span class="gb">3구간</span> ② 수입 과자 · 영양제 번역 <small>5:10 ~ 7:10</small></h2>
 <ol class="steps">
-<li><label><input type="checkbox" data-k="s3-1" aria-label="3구간 1단계"><span class="n">1</span><span class="tx">수입 과자 · 영양제 <b>뒷면(성분표)</b> 준비</span></label></li>
-<li><label><input type="checkbox" data-k="s3-2" aria-label="3구간 2단계"><span class="n">2</span><span class="tx"><b>＋</b> 톡 → <b>카메라</b> 톡 (2구간과 똑같음)</span></label></li>
-<li><label><input type="checkbox" data-k="s3-3" aria-label="3구간 3단계"><span class="n">3</span><span class="tx">글씨 많은 곳을 가운데 두고, 밝은 곳에서 <b>촬영</b> 톡</span></label></li>
-<li><label><input type="checkbox" data-k="s3-4" aria-label="3구간 4단계"><span class="n">4</span><span class="tx"><b>마이크</b> 톡 → <b>이 포장지에 뭐라고 적혀 있는지, 한국어로 짧고 쉽게 설명해 줘.</b></span></label></li>
-<li><label><input type="checkbox" data-k="s3-5" aria-label="3구간 5단계"><span class="n">5</span><span class="tx"><b>보내기</b> 톡 → 답변 나오면 듣기</span></label></li>
-<li><label><input type="checkbox" data-k="s3-6" aria-label="3구간 6단계"><span class="n">6</span><span class="tx"><b>화면 닫지 말고</b> 마이크만 다시 톡 → <b>우유나 땅콩 같은 알레르기 성분이 들어 있는지 알려 줘.</b></span></label></li>
-<li><label><input type="checkbox" data-k="s3-7" aria-label="3구간 7단계"><span class="n">7</span><span class="tx">답변 → <b>듣기(스피커)</b> 톡</span></label></li>
-<li><label><input type="checkbox" data-k="s3-8" aria-label="3구간 8단계"><span class="n">8</span><span class="tx">포장지의 <b>알레르기 · 함유</b> 표시를 손가락으로 짚기 (편집용)</span></label></li>
-<li><label><input type="checkbox" data-k="s3-9" aria-label="3구간 9단계"><span class="n">9</span><span class="tx"><b>손 떼고 3초 멈춤</b></span></label></li>
+<li><label><input type="checkbox" data-k="s3-1" aria-label="1편 3구간 1단계"><span class="n">1</span><span class="tx">수입 과자 · 영양제 <b>뒷면(성분표)</b> 준비</span></label></li>
+<li><label><input type="checkbox" data-k="s3-2" aria-label="1편 3구간 2단계"><span class="n">2</span><span class="tx"><b>＋</b> 톡 → <b>카메라</b> 톡 (2구간과 똑같음)</span></label></li>
+<li><label><input type="checkbox" data-k="s3-3" aria-label="1편 3구간 3단계"><span class="n">3</span><span class="tx">글씨 많은 곳을 가운데 두고, 밝은 곳에서 <b>촬영</b> 톡</span></label></li>
+<li><label><input type="checkbox" data-k="s3-4" aria-label="1편 3구간 4단계"><span class="n">4</span><span class="tx"><b>마이크</b> 톡 → <b>이 포장지에 뭐라고 적혀 있는지, 한국어로 짧고 쉽게 설명해 줘.</b></span></label></li>
+<li><label><input type="checkbox" data-k="s3-5" aria-label="1편 3구간 5단계"><span class="n">5</span><span class="tx"><b>보내기</b> 톡 → 답변 나오면 듣기</span></label></li>
+<li><label><input type="checkbox" data-k="s3-6" aria-label="1편 3구간 6단계"><span class="n">6</span><span class="tx"><b>화면 닫지 말고</b> 마이크만 다시 톡 → <b>우유나 땅콩 같은 알레르기 성분이 들어 있는지 알려 줘.</b></span></label></li>
+<li><label><input type="checkbox" data-k="s3-7" aria-label="1편 3구간 7단계"><span class="n">7</span><span class="tx">답변 → <b>듣기(스피커)</b> 톡</span></label></li>
+<li><label><input type="checkbox" data-k="s3-8" aria-label="1편 3구간 8단계"><span class="n">8</span><span class="tx">포장지의 <b>알레르기 · 함유</b> 표시를 손가락으로 짚기 (편집용)</span></label></li>
+<li><label><input type="checkbox" data-k="s3-9" aria-label="1편 3구간 9단계"><span class="n">9</span><span class="tx"><b>손 떼고 3초 멈춤</b></span></label></li>
 </ol></section>
 <section class="sect">
 <h2><span class="gb">4구간</span> ③ 수상한 문자(스미싱) 확인 <small>7:10 ~ 9:20</small></h2>
 <ol class="steps">
-<li><label><input type="checkbox" data-k="s4-1" aria-label="4구간 1단계"><span class="n">1</span><span class="tx">가상 문자 화면 띄우기</span></label></li>
-<li><label><input type="checkbox" data-k="s4-2" aria-label="4구간 2단계"><span class="n">2</span><span class="tx">옆 버튼 + 소리 줄이기 <b>동시에 짧게 ‘딱’</b> → 캡처 (길게 누르면 ❌ 전원 화면)</span></label></li>
-<li><label><input type="checkbox" data-k="s4-3" aria-label="4구간 3단계"><span class="n">3</span><span class="tx">제미나이 <b>＋</b> 톡 → <b>갤러리</b> 톡 → <b>맨 앞 캡처</b> 톡</span></label></li>
-<li><label><input type="checkbox" data-k="s4-4" aria-label="4구간 4단계"><span class="n">4</span><span class="tx"><b>마이크</b> 톡 → <b>이 문자, 사기 문자인지 봐 줘. 링크는 누르지 않았어. 수상한 점만 짚어 줘.</b></span></label></li>
-<li><label><input type="checkbox" data-k="s4-5" aria-label="4구간 5단계"><span class="n">5</span><span class="tx"><b>보내기</b> 톡 → 답변 나오면 <b>3초 멈춤</b></span></label></li>
-<li><label><input type="checkbox" data-k="s4-6" aria-label="4구간 6단계"><span class="n">6</span><span class="tx">118 · 112 · 은행 이야기 나올 때 <b>한 번 더 3초 멈춤</b></span></label></li>
-<li><label><input type="checkbox" data-k="s4-7" aria-label="4구간 7단계"><span class="n">7</span><span class="tx">⚠️ 문자 속 <b>링크와 발신번호는 끝까지 누르지 않기</b> (촬영 중에도!)</span></label></li>
+<li><label><input type="checkbox" data-k="s4-1" aria-label="1편 4구간 1단계"><span class="n">1</span><span class="tx">아이패드에 <b>가상 문자 화면</b> 띄우기 (③ 탭 → 가상 문자 보기 · 택배 반송 / 부고)</span></label></li>
+<li><label><input type="checkbox" data-k="s4-2" aria-label="1편 4구간 2단계"><span class="n">2</span><span class="tx">옆 버튼 + 소리 줄이기 <b>동시에 짧게 ‘딱’</b> → 캡처 (길게 누르면 ❌ 전원 화면)</span></label></li>
+<li><label><input type="checkbox" data-k="s4-3" aria-label="1편 4구간 3단계"><span class="n">3</span><span class="tx">제미나이 <b>＋</b> 톡 → <b>갤러리</b> 톡 → <b>맨 앞 캡처</b> 톡</span></label></li>
+<li><label><input type="checkbox" data-k="s4-4" aria-label="1편 4구간 4단계"><span class="n">4</span><span class="tx"><b>마이크</b> 톡 → <b>이 문자, 사기 문자인지 봐 줘. 링크는 누르지 않았어. 수상한 점만 짚어 줘.</b></span></label></li>
+<li><label><input type="checkbox" data-k="s4-5" aria-label="1편 4구간 5단계"><span class="n">5</span><span class="tx"><b>보내기</b> 톡 → 답변 나오면 <b>3초 멈춤</b></span></label></li>
+<li><label><input type="checkbox" data-k="s4-6" aria-label="1편 4구간 6단계"><span class="n">6</span><span class="tx">118 · 112 · 은행 이야기 나올 때 <b>한 번 더 3초 멈춤</b></span></label></li>
+<li><label><input type="checkbox" data-k="s4-7" aria-label="1편 4구간 7단계"><span class="n">7</span><span class="tx">⚠️ 문자 속 <b>링크와 발신번호는 끝까지 누르지 않기</b> (촬영 중에도!)</span></label></li>
 </ol></section>
 <section class="sect">
 <h2><span class="gb">5구간</span> 복습 · 구독 · 다음 편 <small>9:20 ~ 10:00</small></h2>
 <ol class="steps">
-<li><label><input type="checkbox" data-k="s5-1" aria-label="5구간 1단계"><span class="n">1</span><span class="tx">세 가지 요약 화면 → <b>3초 멈춤</b></span></label></li>
-<li><label><input type="checkbox" data-k="s5-2" aria-label="5구간 2단계"><span class="n">2</span><span class="tx">약봉투만 크게 → <b>3초 멈춤</b></span></label></li>
-<li><label><input type="checkbox" data-k="s5-3" aria-label="5구간 3단계"><span class="n">3</span><span class="tx">구독 · 알림 버튼 강조 (편집에서 그래픽)</span></label></li>
-<li><label><input type="checkbox" data-k="s5-4" aria-label="5구간 4단계"><span class="n">4</span><span class="tx">다음 편 카드(세탁기 표시창) → <b>3초 멈춤</b></span></label></li>
+<li><label><input type="checkbox" data-k="s5-1" aria-label="1편 5구간 1단계"><span class="n">1</span><span class="tx">세 가지 요약 화면 → <b>3초 멈춤</b></span></label></li>
+<li><label><input type="checkbox" data-k="s5-2" aria-label="1편 5구간 2단계"><span class="n">2</span><span class="tx">약봉투만 크게 → <b>3초 멈춤</b></span></label></li>
+<li><label><input type="checkbox" data-k="s5-3" aria-label="1편 5구간 3단계"><span class="n">3</span><span class="tx">구독 · 알림 버튼 강조 (편집에서 그래픽)</span></label></li>
+<li><label><input type="checkbox" data-k="s5-4" aria-label="1편 5구간 4단계"><span class="n">4</span><span class="tx">다음 편 카드(세탁기 표시창) → <b>3초 멈춤</b></span></label></li>
 </ol></section>
 </section>
 
-<!-- ================= 탭 2 ================= -->
-<section class="pane" id="pane2" role="tabpanel" aria-labelledby="tab2" hidden>
+<!-- ---------- 탭 2 : 큰 글씨 대본 ---------- -->
+<section class="pane p2" role="tabpanel" hidden>
   <div class="scriptbar">
     <div class="in">
       <span class="lbl">대본 글씨 크기</span>
-      <button type="button" class="fbtn" id="fontDown" aria-label="글씨 작게">A－</button>
-      <button type="button" class="fbtn" id="fontUp" aria-label="글씨 크게">A＋</button>
+      <button type="button" class="fbtn" data-font="down" aria-label="글씨 작게">A－</button>
+      <button type="button" class="fbtn" data-font="up" aria-label="글씨 크게">A＋</button>
     </div>
   </div>
-  <div id="scriptWrap" style="--ssize:26px">
+  <div class="scriptWrap">
     <div class="jumps">
-<button type="button" class="jump" data-to="t000">0:00</button>
-<button type="button" class="jump" data-to="t050">0:50</button>
-<button type="button" class="jump" data-to="t220">2:20</button>
-<button type="button" class="jump" data-to="t510">5:10</button>
-<button type="button" class="jump" data-to="t710">7:10</button>
-<button type="button" class="jump" data-to="t920">9:20</button>
+<button type="button" class="jump" data-to="e1t000">0:00</button>
+<button type="button" class="jump" data-to="e1t050">0:50</button>
+<button type="button" class="jump" data-to="e1t220">2:20</button>
+<button type="button" class="jump" data-to="e1t510">5:10</button>
+<button type="button" class="jump" data-to="e1t710">7:10</button>
+<button type="button" class="jump" data-to="e1t920">9:20</button>
     </div>
     <div class="legend">
-      <p><b>읽는 법</b> · <b>//</b> = 숨 고르기 · <b>( )</b> = 읽지 말고 그 동작만 · <b>1초에 3.5~4자</b>, 문장 끝 흐리지 않기 · <b>⏸</b> 자리에서 3~5초 쉬기</p>
+      <p><b>읽는 법</b> · <b>//</b> = 숨 고르기 · <b>( )</b> = 읽지 말고 그 동작만 · <b>【 】</b> = 화면 자막으로만 · <b>1초에 3.5~4자</b>, 문장 끝 흐리지 않기 · <b>⏸</b> 자리에서 3~5초 쉬기</p>
     </div>
-<section class="blk" id="t000">
+<section class="blk" id="e1t000">
 <h3 class="bt">0:00</h3>
 <p class="dir">(가린 약봉투 → 폰으로 찍는 손, 1.5초)</p>
 <p class="dir">(제미나이 읽는 소리 2~3초 먼저)</p>
@@ -326,7 +374,7 @@
 <p class="say">마지막 문자 편은, 부모님 계신 분들은 꼭 끝까지 보세요.</p>
 <p class="say">휴대폰 옆에 두시고, 저 따라 하나씩 눌러 보시죠.</p>
 </section>
-<section class="blk" id="t050">
+<section class="blk" id="e1t050">
 <h3 class="bt">0:50</h3>
 <p class="say">먼저 여는 방법, 두 가지입니다. 하나만 하셔도 되고, 둘 다 되면 더 편합니다.</p>
 <p class="say">첫째, 아이콘. 첫 화면에 알록달록한 별 모양이 있으면 톡 누르면 끝입니다. 이름이 영어로 'Gemini'라고 보일 수도 있어요.<span class="pause">⏸ 3~5초</span></p>
@@ -336,9 +384,10 @@
 <p class="say">안 열리면 설정에서 '측면 버튼'을 검색하세요. '길게 누르기'에서 '디지털 어시스턴트'를 고르고, 옆 톱니바퀴에서 'Google'을 고르시면 됩니다. 그래도 안 되면 버튼은 두시고, 별 모양 아이콘으로 여시면 됩니다. 전원 끄기 화면이 뜨면 빈 곳을 톡 눌러 닫으세요.<span class="pause">⏸ 3~5초</span></p>
 <p class="say">여기까지 되셨으면 준비 끝. 영상 잠깐 멈추고, 지금 한 번 열어 보세요.</p>
 </section>
-<section class="blk" id="t220">
+<section class="blk" id="e1t220">
 <h3 class="bt">2:20</h3>
 <p class="say">첫 번째, 약봉투입니다. 글씨가 이렇게 작죠. 돋보기 찾지 마시고, 사진 한 장만 찍어 봅시다.</p>
+<p class="say">참고로 지금 보시는 약봉투는 실제 게 아니고, 이해를 돕기 위해 만든 예시예요. 방법은 똑같습니다.</p>
 <p class="say">먼저 이름과 생년월일 자리를 메모지로 살짝 덮어 주세요. 안 보여 주는 게 좋습니다.</p>
 <p class="say">제미나이 화면 맨 아래, 글자 쓰는 칸 왼쪽에 동그란 더하기 버튼. 한 번만 톡 누르세요.<span class="pause">⏸ 3~5초</span></p>
 <p class="say">'카메라'를 골라 주세요.</p>
@@ -355,7 +404,7 @@
 <p class="say">약을 먹어도 되는지, 같이 먹어도 되는지, 끊어도 되는지는 제미나이한테 묻지 마세요. 그건 약사님, 의사 선생님께 여쭤보셔야 합니다.</p>
 <p class="say">열고, 찍고, 듣기. 세 단계면 끝입니다. 여기서 영상 잠깐 멈추고, 집에 있는 약봉투로 한 번 해 보세요.</p>
 </section>
-<section class="blk" id="t510">
+<section class="blk" id="e1t510">
 <h3 class="bt">5:10</h3>
 <p class="say">두 번째. 수입 과자나 영양제입니다. 국내에서 산 것은 한글 스티커가 붙어 있는데 글씨가 깨알만 하죠. 해외직구 영양제나 선물 받은 과자는 아예 외국어뿐이고요.</p>
 <p class="say">방법은 아까와 똑같습니다. 더하기, 카메라. 이번엔 성분표가 있는 뒷면을 찍어 보겠습니다.</p>
@@ -367,9 +416,10 @@
 <p class="say">여기서 꼭. 알레르기가 있으신 분은, 확실하지 않으면 드시지 마세요. 한글 스티커가 있으면 '알레르기'나 '함유'라고 적힌 곳을, 없으면 포장지 원문을 꼭 확인하시고, 직구 영양제를 하루 몇 알 먹을지는 약사님께 물어보세요.</p>
 <p class="say">이제 수입 과자, 영양제, 외국 화장품, 여행 가서 메뉴판까지. 봉지째 들고 물어보시면 됩니다.</p>
 </section>
-<section class="blk" id="t710">
+<section class="blk" id="e1t710">
 <h3 class="bt">7:10</h3>
 <p class="say">세 번째, 이게 제일 중요합니다. 택배가 반송되었습니다, 부고 알림, 청첩장 — 링크가 붙은 문자, 받아 보셨죠?</p>
+<p class="say">참고로 지금 보여 드리는 문자는 실제로 받은 게 아니고, 이해를 돕기 위해 만든 예시예요.</p>
 <p class="say">첫째, 링크는 누르지 마세요. 문자에 적힌 전화번호로도 걸지 마세요. 둘 다 사기의 입구입니다.</p>
 <p class="say">대신 화면을 사진으로 찍습니다. 옆 버튼과 소리 줄이는 버튼을 동시에, 짧게 '딱' 누르세요. 길게 누르면 전원 화면이 나옵니다. 안 되면 다른 폰으로 찍으셔도 됩니다.<span class="pause">⏸ 3~5초</span></p>
 <p class="say">제미나이에서는 더하기, 이번엔 '갤러리'를 고르고, 방금 찍은 캡처를 고르세요. 맨 앞에 있습니다.<span class="pause">⏸ 3~5초</span></p>
@@ -380,24 +430,33 @@
 <p class="say">정상입니다, 라고 해도 링크는 누르지 마세요. 제미나이는 참고만, 결정은 공식 번호로.</p>
 <p class="say">문자에 이름이나 계좌번호가 있으면 가리고 찍으세요. 이 습관 하나면 가족에게 오는 사기 문자도 막을 수 있습니다. 자녀분이 보고 계시면, 이 부분을 부모님께 카톡으로 보내 드리세요.</p>
 </section>
-<section class="blk" id="t920">
+<section class="blk" id="e1t920">
 <h3 class="bt">9:20</h3>
 <p class="say">오늘 세 가지. 약봉투는 소리로, 수입 과자는 우리말로, 수상한 문자는 확인. 전부 사진 한 장에서 시작합니다.</p>
 <p class="say">다 잊으셔도 괜찮습니다. 오늘 약봉투 하나만 해 보세요. 그거 하나 되면 나머지는 저절로 됩니다.</p>
 <p class="say">구독과 알림, 눌러 두시면 다음 편도 바로 알려 드립니다.</p>
 <p class="say">다음 시간엔 세탁기 표시창에 뜬 이상한 영어, 사진 한 장으로 해결하는 법입니다. 고맙습니다.</p>
 </section>
-    <footer>대본은 1편 최종본 · 프롬프터 전문 그대로입니다.</footer>
+    <footer>1편 최종본 · 프롬프터 전문 그대로입니다.</footer>
   </div>
 </section>
 
-<!-- ================= 탭 3 ================= -->
-<section class="pane" id="pane3" role="tabpanel" aria-labelledby="tab3" hidden>
+<!-- ---------- 탭 3 : 자료 ---------- -->
+<section class="pane p3" role="tabpanel" hidden>
+
   <div class="card">
     <p class="lead">💊 가상 약봉투 (촬영용)</p>
-    <button type="button" class="bigyak" id="yakBig">💊 가상 약봉투 크게 띄우기<small>화면 가득 · 갤럭시 카메라로 비춰 찍기</small></button>
+    <button type="button" class="bigyak" id="bigYak">💊 가상 약봉투 크게 띄우기<small>화면 가득 · 갤럭시 카메라로 비춰 찍기</small></button>
     <div class="tipbox">
       <p>이름·생년월일 자리는 <b>이미 노란 메모지로 덮여</b> 있어요. <b>그대로 비추셔도 됩니다.</b> (따로 덮는 동작 필요 없음)</p>
+    </div>
+    <p class="lead" style="margin-top:16px">✉️ 가상 문자 (4구간용)</p>
+    <div class="two">
+      <button type="button" class="bigsub" data-sms="delivery">✉️ 택배 반송 문자<small>링크 붙은 스미싱</small></button>
+      <button type="button" class="bigsub" data-sms="obituary">✉️ 부고 알림 문자<small>가족 사칭형</small></button>
+    </div>
+    <div class="tipbox">
+      <p>발신번호(<b>070-0000-0000 · 010-0000-0000</b>)와 링크 주소는 전부 <b>가짜</b>입니다. 실제로 받은 문자가 아니에요.</p>
     </div>
   </div>
 
@@ -432,15 +491,546 @@
       <li>사파리 아래 <b>공유 버튼 → 홈 화면에 추가</b> 해 두면, 다음부터 주소창 없이 <b>전체화면</b>으로 열려요</li>
       <li>촬영 중 화면이 꺼지지 않게 <b>설정 → 화면 및 밝기 → 자동 잠금 → 안 함</b></li>
       <li>촬영장 와이파이가 약하면 <b>미리 한 번 열어 두고 탭을 닫지 마세요</b></li>
+      <li>맨 위 <b>1편 / 2편 / 3편</b>을 눌러 편을 바꿀 수 있어요 (체크 표시는 편마다 따로 저장)</li>
     </ol>
+  </div>
+
+</section>
+</div>
+
+
+<!-- ================= 2편 ================= -->
+<div class="epwrap" id="ep2" hidden>
+<!-- ---------- 탭 1 : 손 순서표 ---------- -->
+<section class="pane p1" role="tabpanel">
+  <div class="card rules">
+    <p class="lead">🎬 촬영 전 — 이 다섯가지만 지키면 됩니다</p>
+    <ul>
+      <li>톡 하고 나면 <b>손 떼고 3초 멈추기</b> — 시청자가 따라 할 시간입니다.</li>
+      <li><b>가스 냄새 장면은 실제로 밸브를 돌리지 말고</b> 확인 동작만 (촬영 사고 방지).</li>
+      <li>한 번에 다 찍지 말고 <b>구간마다 녹화를 새로</b> 시작하세요 (B1~B6).</li>
+      <li>화면 녹화 오디오는 <b>‘미디어 및 마이크’</b> — 내 목소리와 앱 소리 <b>둘 다</b>.</li>
+      <li>시작 전 제미나이 <b>새 대화</b>로 비우기 — 이전 질문·집 정보가 화면에 남지 않게.</li>
+    </ul>
+  </div>
+
+  <div class="bar">
+    <span class="cnt" data-cnt="2">체크 0 / 49</span>
+    <button type="button" class="reset" data-reset="2">체크 모두 지우기</button>
+  </div>
+
+<section class="sect">
+<h2><span class="gb">1구간</span> 준비 — 1편 복습 + 표시창 잘 찍는 법 <small>0:55 ~ 2:30</small></h2>
+<ol class="steps">
+<li><label><input type="checkbox" data-k="s1-1" aria-label="2편 1구간 1단계"><span class="n">1</span><span class="tx">홈 화면 <b>별 모양(제미나이)</b> 톡 — 30초 복습</span></label></li>
+<li><label><input type="checkbox" data-k="s1-2" aria-label="2편 1구간 2단계"><span class="n">2</span><span class="tx"><b>＋ → 카메라 → 사진이 칸에 붙으면 마이크</b> (1편 그대로)</span></label></li>
+<li><label><input type="checkbox" data-k="s1-3" aria-label="2편 1구간 3단계"><span class="n">3</span><span class="tx">표시창은 불빛이 비치면 <b>하얗게 날아감</b> → 폰을 <b>살짝 비스듬히, 한 뼘</b></span></label></li>
+<li><label><input type="checkbox" data-k="s1-4" aria-label="2편 1구간 4단계"><span class="n">4</span><span class="tx">숫자만 말고 <b>회사 이름 · 기계 이름</b> 같이 말하기 (예: 삼성 드럼세탁기)</span></label></li>
+<li><label><input type="checkbox" data-k="s1-5" aria-label="2편 1구간 5단계"><span class="n">5</span><span class="tx">이름을 안 말하면 <b>다른 회사 기준</b>으로 답할 수 있음 — 같은 숫자도 뜻이 다름</span></label></li>
+<li><label><input type="checkbox" data-k="s1-6" aria-label="2편 1구간 6단계"><span class="n">6</span><span class="tx">영상은 <b>먼저 눈으로 끝까지</b> → 직접 할 땐 <b>영상 멈추고 홈 → 제미나이 → 돌아와 재생</b></span></label></li>
+<li><label><input type="checkbox" data-k="s1-7" aria-label="2편 1구간 7단계"><span class="n">7</span><span class="tx"><b>손 떼고 3초 멈춤</b></span></label></li>
+</ol></section>
+<section class="sect">
+<h2><span class="gb">2구간</span> ① 세탁기 5E — 사진 한 장 <small>2:30 ~ 4:55</small></h2>
+<ol class="steps">
+<li><label><input type="checkbox" data-k="s2-1" aria-label="2편 2구간 1단계"><span class="n">1</span><span class="tx">아이패드에 <b>가상 표시창 5E</b> 띄우기 (상단 🧺 버튼 · 밝기 최대)</span></label></li>
+<li><label><input type="checkbox" data-k="s2-2" aria-label="2편 2구간 2단계"><span class="n">2</span><span class="tx">표시창 가까이, <b>비스듬히</b>, 숫자가 가운데 오게</span></label></li>
+<li><label><input type="checkbox" data-k="s2-3" aria-label="2편 2구간 3단계"><span class="n">3</span><span class="tx">제미나이 <b>＋ → 카메라 → 촬영</b> → 사진이 칸에 <b>붙었나요?</b></span></label></li>
+<li><label><input type="checkbox" data-k="s2-4" aria-label="2편 2구간 4단계"><span class="n">4</span><span class="tx"><b>마이크</b> 톡 → <b>삼성 드럼세탁기인데, 화면에 5E가 떴어. 겨울이야. 무슨 뜻이고, 집에서 뭘 해 볼 수 있는지 순서대로 알려 줘.</b></span></label></li>
+<li><label><input type="checkbox" data-k="s2-5" aria-label="2편 2구간 5단계"><span class="n">5</span><span class="tx">길어서 못 외우면 <b>천천히</b> · 중간에 보내지면 <b>마이크 다시</b> 눌러 나머지</span></label></li>
+<li><label><input type="checkbox" data-k="s2-6" aria-label="2편 2구간 6단계"><span class="n">6</span><span class="tx">회사 · 기기 · 글자 <b>이 셋만</b> 있으면 됨</span></label></li>
+<li><label><input type="checkbox" data-k="s2-7" aria-label="2편 2구간 7단계"><span class="n">7</span><span class="tx">답 나오면 <b>듣기</b> — <b>‘할 일’</b>만 들으면 됩니다</span></label></li>
+<li><label><input type="checkbox" data-k="s2-8" aria-label="2편 2구간 8단계"><span class="n">8</span><span class="tx">자막: <b>AI 답은 참고, 회사 안내가 우선</b></span></label></li>
+<li><label><input type="checkbox" data-k="s2-9" aria-label="2편 2구간 9단계"><span class="n">9</span><span class="tx">세탁기 뒤 <b>호스</b>가 눌리거나 꺾였는지 보기 (편집용 손 장면)</span></label></li>
+<li><label><input type="checkbox" data-k="s2-10" aria-label="2편 2구간 10단계"><span class="n">10</span><span class="tx">문 아래 <b>작은 뚜껑</b> 열기 → <b>전원 끄고 코드 뽑고</b> 대야 · 걸레 준비</span></label></li>
+<li><label><input type="checkbox" data-k="s2-11" aria-label="2편 2구간 11단계"><span class="n">11</span><span class="tx">필터 빼서 이물질 털고 칫솔로 씻고 <b>꽉 잠그고</b> 한 번 돌리기</span></label></li>
+<li><label><input type="checkbox" data-k="s2-12" aria-label="2편 2구간 12단계"><span class="n">12</span><span class="tx">⚠️ 물 묻은 손 · <b>뒷판·윗판 나사는 풀지 않기</b></span></label></li>
+<li><label><input type="checkbox" data-k="s2-13" aria-label="2편 2구간 13단계"><span class="n">13</span><span class="tx">계속 뜨면 기사님 — 삼성 1588-3366 / LG 1544-7777 (자막 5초)</span></label></li>
+<li><label><input type="checkbox" data-k="s2-14" aria-label="2편 2구간 14단계"><span class="n">14</span><span class="tx">건조기도 <b>똑같이 찍어서</b> 물어보기</span></label></li>
+<li><label><input type="checkbox" data-k="s2-15" aria-label="2편 2구간 15단계"><span class="n">15</span><span class="tx"><b>손 떼고 3초 멈춤</b></span></label></li>
+</ol></section>
+<section class="sect">
+<h2><span class="gb">3구간</span> ② 보일러 02 — 가스 냄새부터 <small>4:55 ~ 7:15</small></h2>
+<ol class="steps">
+<li><label><input type="checkbox" data-k="s3-1" aria-label="2편 3구간 1단계"><span class="n">1</span><span class="tx">⚠️ <b>사진보다 코부터</b> — 가스 냄새가 나면 폰 내려놓고 <b>불·스위치 만지지 않기</b></span></label></li>
+<li><label><input type="checkbox" data-k="s3-2" aria-label="2편 3구간 2단계"><span class="n">2</span><span class="tx">냄새 나면 → 손 닿는 <b>가스 밸브만</b> 잠그고, 창문은 손으로 열고, <b>밖에서 119/가스 회사</b></span></label></li>
+<li><label><input type="checkbox" data-k="s3-3" aria-label="2편 3구간 3단계"><span class="n">3</span><span class="tx">냄새가 안 날 때만: 아이패드에 <b>가상 표시창 02</b> 띄우기 (상단 🧺 → 보일러 02)</span></label></li>
+<li><label><input type="checkbox" data-k="s3-4" aria-label="2편 3구간 4단계"><span class="n">4</span><span class="tx">조절기 찍기 — 깜빡이면 <b>여러 장 찍어</b> 가장 잘 보이는 것 고르기</span></label></li>
+<li><label><input type="checkbox" data-k="s3-5" aria-label="2편 3구간 5단계"><span class="n">5</span><span class="tx">마이크 → <b>경동나비엔 가스보일러인데, 조절기에 02가 떠. 가스 냄새는 안 나. 무슨 뜻이고 집에서 뭘 확인하면 돼?</b></span></label></li>
+<li><label><input type="checkbox" data-k="s3-6" aria-label="2편 3구간 6단계"><span class="n">6</span><span class="tx">답 듣기 → 02는 <b>물 부족(나비엔 기준)</b></span></label></li>
+<li><label><input type="checkbox" data-k="s3-7" aria-label="2편 3구간 7단계"><span class="n">7</span><span class="tx">집에서 확인: <b>단수 / 물 밸브 / 겨울 동결</b></span></label></li>
+<li><label><input type="checkbox" data-k="s3-8" aria-label="2편 3구간 8단계"><span class="n">8</span><span class="tx">밸브는 <b>확인만</b> — <b>노란 관은 가스</b>, 손대지 않기 (잠겨 보여도 사진만)</span></label></li>
+<li><label><input type="checkbox" data-k="s3-9" aria-label="2편 3구간 9단계"><span class="n">9</span><span class="tx">03이면 <b>불이 안 붙음</b> → 가스레인지 확인 → 안 되면 가스 회사</span></label></li>
+<li><label><input type="checkbox" data-k="s3-10" aria-label="2편 3구간 10단계"><span class="n">10</span><span class="tx">사진은 그대로 두고 <b>마이크만 다시</b> → <b>겨울에 이틀 비우는데, 외출로 두면 어떻게 되는 거야?</b></span></label></li>
+<li><label><input type="checkbox" data-k="s3-11" aria-label="2편 3구간 11단계"><span class="n">11</span><span class="tx">⚠️ 겨울 외출 — <b>보일러 전원 코드 뽑지 않기</b> (동파 방지가 전기로 돕니다)</span></label></li>
+<li><label><input type="checkbox" data-k="s3-12" aria-label="2편 3구간 12단계"><span class="n">12</span><span class="tx">기사님 전화 전 메모 3줄: <b>숫자 · 모델명 · 난방/온수 여부</b></span></label></li>
+<li><label><input type="checkbox" data-k="s3-13" aria-label="2편 3구간 13단계"><span class="n">13</span><span class="tx"><b>손 떼고 3초 멈춤</b></span></label></li>
+</ol></section>
+<section class="sect">
+<h2><span class="gb">4구간</span> ③ 리모컨 버튼 <small>7:15 ~ 9:10</small></h2>
+<ol class="steps">
+<li><label><input type="checkbox" data-k="s4-1" aria-label="2편 4구간 1단계"><span class="n">1</span><span class="tx">TV · 에어컨 리모컨을 <b>밝은 곳에 눕혀 위에서</b> 찍기</span></label></li>
+<li><label><input type="checkbox" data-k="s4-2" aria-label="2편 4구간 2단계"><span class="n">2</span><span class="tx">궁금한 버튼만 <b>크게 한 장 더</b></span></label></li>
+<li><label><input type="checkbox" data-k="s4-3" aria-label="2편 4구간 3단계"><span class="n">3</span><span class="tx">마이크 → <b>삼성 TV 리모컨이야. 이 버튼들 뭐 하는 건지 하나씩 알려 줘. 나는 TV랑 유튜브만 봐.</b></span></label></li>
+<li><label><input type="checkbox" data-k="s4-4" aria-label="2편 4구간 4단계"><span class="n">4</span><span class="tx">셋톱박스 리모컨이면 <b>회사 이름</b> 말하기</span></label></li>
+<li><label><input type="checkbox" data-k="s4-5" aria-label="2편 4구간 5단계"><span class="n">5</span><span class="tx">답 들으면서 리모컨 보기 — <b>집 모양=홈</b>, 뒤로, 확인</span></label></li>
+<li><label><input type="checkbox" data-k="s4-6" aria-label="2편 4구간 6단계"><span class="n">6</span><span class="tx">소리가 갑자기 안 나면 <b>음량 가운데를 짧게</b> (삼성 리모컨)</span></label></li>
+<li><label><input type="checkbox" data-k="s4-7" aria-label="2편 4구간 7단계"><span class="n">7</span><span class="tx">⚠️ 넷플릭스 · 삼성 TV 플러스 버튼은 <b>결제 화면</b>이 뜰 수 있음 → <b>결제하지 말고 뒤로</b></span></label></li>
+<li><label><input type="checkbox" data-k="s4-8" aria-label="2편 4구간 8단계"><span class="n">8</span><span class="tx">에어컨은 <b>무풍 · 제습 · 취침</b> 물어보기</span></label></li>
+<li><label><input type="checkbox" data-k="s4-9" aria-label="2편 4구간 9단계"><span class="n">9</span><span class="tx"><b>손 떼고 3초 멈춤</b></span></label></li>
+</ol></section>
+<section class="sect">
+<h2><span class="gb">5구간</span> 복습 · 구독 · 다음 편 <small>9:10 ~ 9:45</small></h2>
+<ol class="steps">
+<li><label><input type="checkbox" data-k="s5-1" aria-label="2편 5구간 1단계"><span class="n">1</span><span class="tx">세 과업 결과 화면 나란히 → <b>3초 멈춤</b></span></label></li>
+<li><label><input type="checkbox" data-k="s5-2" aria-label="2편 5구간 2단계"><span class="n">2</span><span class="tx">에러가 없어도 <b>버튼 사진</b> 찍어 물어보기</span></label></li>
+<li><label><input type="checkbox" data-k="s5-3" aria-label="2편 5구간 3단계"><span class="n">3</span><span class="tx">보일러는 <b>숫자만 찍어</b> 두기 (기사님 부를 때 제일 빠름)</span></label></li>
+<li><label><input type="checkbox" data-k="s5-4" aria-label="2편 5구간 4단계"><span class="n">4</span><span class="tx">구독 · 알림 버튼 강조</span></label></li>
+<li><label><input type="checkbox" data-k="s5-5" aria-label="2편 5구간 5단계"><span class="n">5</span><span class="tx">다음 편 카드(비추기만) → <b>3초 멈춤</b></span></label></li>
+</ol></section>
+</section>
+
+<!-- ---------- 탭 2 : 큰 글씨 대본 ---------- -->
+<section class="pane p2" role="tabpanel" hidden>
+  <div class="scriptbar">
+    <div class="in">
+      <span class="lbl">대본 글씨 크기</span>
+      <button type="button" class="fbtn" data-font="down" aria-label="글씨 작게">A－</button>
+      <button type="button" class="fbtn" data-font="up" aria-label="글씨 크게">A＋</button>
+    </div>
+  </div>
+  <div class="scriptWrap">
+    <div class="jumps">
+<button type="button" class="jump" data-to="e2t000">0:00</button>
+<button type="button" class="jump" data-to="e2t055">0:55</button>
+<button type="button" class="jump" data-to="e2t230">2:30</button>
+<button type="button" class="jump" data-to="e2t455">4:55</button>
+<button type="button" class="jump" data-to="e2t715">7:15</button>
+<button type="button" class="jump" data-to="e2t910">9:10</button>
+    </div>
+    <div class="legend">
+      <p><b>읽는 법</b> · <b>//</b> = 숨 고르기 · <b>( )</b> = 읽지 말고 그 동작만 · <b>【 】</b> = 화면 자막으로만 · <b>1초에 3.5~4자</b>, 문장 끝 흐리지 않기 · <b>⏸</b> 자리에서 3~5초 쉬기</p>
+    </div>
+<section class="blk" id="e2t000">
+<h3 class="bt">0:00</h3>
+<p class="dir">(세탁기 '삐빅' 1.5초)</p>
+<p class="dir">(제미나이 실제 답 소리 2~3초)</p>
+<p class="say">방금 그 목소리, 사람 아닙니다. 휴대폰이 세탁기 화면을 보고 답한 거예요.</p>
+<p class="say">세탁기가 삐빅 하고 멈췄을 때, 보일러에 숫자가 깜빡일 때. 기사님 부르기 전에, 사진 한 장으로 뜻부터 알 수 있습니다.</p>
+<p class="say">오늘은 세 가지. 세탁기, 보일러, 리모컨.</p>
+<p class="say">1편처럼 찍고, 묻고, 듣습니다. 새로 배울 건 딱 두 개. 잘 찍는 법, 그리고 회사 이름 말하기.</p>
+<p class="say">1편 안 보셨어도 괜찮아요. 여는 법부터 30초 만에 다시 해 드립니다.</p>
+</section>
+<section class="blk" id="e2t055">
+<h3 class="bt">0:55</h3>
+<p class="say">먼저 30초 복습. 첫 화면의 별 모양, 한 번 누르면 제미나이가 열립니다.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">더하기, 카메라, 사진이 칸에 붙으면 마이크. 여기까지는 1편 그대로입니다.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">표시창은 유리에 불빛이 비치면 하얗게 날아갑니다. 폰을 살짝 비스듬히, 한 뼘 거리에서 찍으세요.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">숫자만 찍지 마시고, 기계 이름을 꼭 같이 말하세요. 삼성 드럼세탁기처럼요.</p>
+<p class="say">이름을 안 말하면 다른 회사 기준으로 답할 수 있습니다. 같은 숫자라도 뜻이 다르거든요.</p>
+<p class="say">자, 이제 진짜 시작입니다. 지금 이 영상 보는 그 폰으로 하시는 거예요. 먼저 눈으로 끝까지 보세요.<span class="pause">⏸ 3~5초</span></p>
+<p class="dir">홈 버튼이 없는 폰은 아래에서 위로 밀면 됩니다</p>
+<p class="say">직접 하실 준비가 되면, 영상 멈추고 홈 버튼. 제미나이를 쓰고 유튜브로 돌아와 재생을 누르면 됩니다. 이제 세탁기부터.</p>
+</section>
+<section class="blk" id="e2t230">
+<h3 class="bt">2:30</h3>
+<p class="say">첫 번째, 세탁기. 빨래를 넣고 돌렸는데 삐빅 하고 멈추고, 영어 두 글자가 떴죠.</p>
+<p class="say">참고로 지금 고장이 난 건 아니라서, 이해를 돕기 위해 만든 예시 화면으로 보여 드릴게요.</p>
+<p class="say">5E, 4E, UE, dE. 다 영어 약자인데, 하나도 안 무섭습니다.</p>
+<p class="say">요즘 기계는 5C로 뜨기도 하고, 우리말로 알려 주기도 합니다. 글자 그대로 찍으세요.</p>
+<p class="say">표시창 가까이, 비스듬히, 숫자가 가운데. 아까 그대로입니다.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">더하기, 카메라, 촬영. 사진이 칸에 붙었나요?<span class="pause">⏸ 3~5초</span></p>
+<p class="dir">(질문 자막 카드 5초 띄우고)</p>
+<p class="say">마이크를 누르고 이렇게 말하세요. 삼성 드럼세탁기인데, 화면에 5E가 떴어. 겨울이야. 무슨 뜻이고, 집에서 뭘 해 볼 수 있는지 순서대로 알려 줘.</p>
+<p class="say">길어서 못 외우시겠죠. 천천히 말하세요. 중간에 보내졌으면, 마이크를 다시 눌러 나머지를 말하면 됩니다.</p>
+<p class="say">회사 이름, 기계 이름, 화면에 뜬 글자. 이 셋만 있으면 됩니다.</p>
+<p class="dir">(답 소리 5~8초)</p>
+<p class="say">5E는 물이 안 빠졌다는 뜻입니다. 호스가 꺾였거나, 필터에 먼지가 끼었거나, 겨울엔 얼었을 때요.</p>
+<p class="say">여기서 꼭. 제미나이 답은 참고입니다. 설명서나 회사 안내와 다르면, 회사 말을 따르세요.</p>
+<p class="say">들을 때는, 그래서 뭘 하라는데, 이것만 들으세요.</p>
+<p class="say">하나는 호스 확인. 세탁기 뒤 호스가 눌리거나 꺾이지 않았는지 보세요.</p>
+<p class="say">다른 하나는 배수 필터. 문 아래 왼쪽이나 오른쪽 구석, 작은 뚜껑 안에 있습니다.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">여기서 꼭. 전원 끄고 코드를 뽑으세요. 대야와 걸레를 준비하고, 뚜껑 안의 짧은 호스 마개를 열어 물을 빼세요. 이 호스는 놓치면 안으로 들어가니 꼭 잡고 계세요.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">마개를 돌려 필터를 빼서 동전이나 머리카락을 털고 칫솔로 씻으세요. 꽉 잠그고 한 번 돌려 보세요.</p>
+<p class="say">물 묻은 손으로 만지지 마시고, 뒷판이나 윗판 나사는 풀지 마세요. 그 안은 기사님 몫입니다.</p>
+<p class="say">필터를 씻었는데도 또 뜨면 기사님. 삼성은 1588-3366, LG는 1544-7777. 화면에 크게 띄워 둡니다.</p>
+<p class="say">건조기도 똑같이 찍어서 물어보세요.</p>
+<p class="say">열고, 찍고, 묻고, 듣기. 네 단계면 끝. 직접 하실 땐 영상 멈추고, 홈, 제미나이, 돌아와 재생.</p>
+</section>
+<section class="blk" id="e2t455">
+<h3 class="bt">4:55</h3>
+<p class="say">두 번째, 보일러. 겨울 아침, 방이 차갑고 조절기에 숫자가 깜빡이고 있죠.</p>
+<p class="say">잠깐, 사진보다 코부터. 가스 냄새가 나면 휴대폰부터 내려놓으세요. 불도, 스위치도 만지지 마세요. 손이 닿는 가스 밸브만 잠그고, 창문은 손으로 여세요. 그리고 밖에 나가서 119나 가스 회사에 전화하세요.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">냄새가 안 날 때만, 아래를 따라 하세요. 보일러 숫자는 회사마다 다르고, 회사 이름이 더 중요합니다.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">참고로 지금 고장이 난 건 아니라서, 이해를 돕기 위해 만든 예시 화면으로 보여 드릴게요.</p>
+<p class="say">조절기를 찍으세요. 깜빡이면 여러 장 찍어 가장 잘 보이는 걸 고르세요.</p>
+<p class="say">경동나비엔 가스보일러인데, 조절기에 02가 떠. 가스 냄새는 안 나. 무슨 뜻이고 집에서 뭘 확인하면 돼?</p>
+<p class="say">02는 물이 부족하다는 뜻입니다. 나비엔 기준이요. 같은 02라도 회사마다 뜻이 다릅니다. 그래서 회사 이름이 필요합니다.</p>
+<p class="say">집에서 확인할 것. 단수는 아닌지, 물 밸브가 잠겨 있지 않은지, 겨울엔 관이 얼지 않았는지.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">밸브는 확인만 하세요. 노란 관은 가스라 만지지 마세요. 관과 같은 방향이면 열림, 가로지르면 잠김입니다. 잠겨 보여도 돌리지 말고, 사진만 기사님께 보여 주세요.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">03이 뜨면 불이 안 붙었다는 뜻입니다. 가스레인지 불부터 확인하시고, 그것도 안 되면 가스 회사에 전화하세요.</p>
+<p class="say">버튼이 복잡할 땐, 사진은 그대로 두고 마이크만 다시 누르세요. 겨울에 이틀 비우는데, 외출로 두면 어떻게 되는 거야? 이렇게 물어보세요.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">여기서 꼭. 겨울에 집을 비울 때 보일러 전원 코드를 뽑으면 안 됩니다. 동파 방지가 전기로 돌아가거든요. 가스 밸브와 각방 밸브도 잠그지 마세요.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">계속 안 되면 기사님. 전화 전에 화면 숫자와 모델명, 난방이 안 되는지 온수가 안 나오는지, 이 셋만 적어 두세요. 번호는 화면에 있습니다.</p>
+</section>
+<section class="blk" id="e2t715">
+<h3 class="bt">7:15</h3>
+<p class="say">세 번째, 제일 쉬운 겁니다. 리모컨. TV엔 영어, 에어컨엔 그림. 뭐가 되는지 몰라서 안 누르고 사시죠.</p>
+<p class="say">리모컨을 밝은 곳에 눕히고 위에서 찍으세요. 궁금한 버튼만 크게 한 장 더.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">삼성 TV 리모컨이야. 이 버튼들 뭐 하는 건지 하나씩 알려 줘. 나는 TV랑 유튜브만 봐.</p>
+<p class="say">셋톱박스 리모컨이면 그 회사 이름을 말하세요. 오늘 배운 그대로요.</p>
+<p class="say">답을 들으면서 리모컨을 보세요. 집 모양은 홈, 앱 목록이 나옵니다. 뒤로, 확인도 그림입니다.</p>
+<p class="say">갑자기 소리가 안 나면, 음량 버튼 가운데를 짧게 한 번 누르세요. 삼성 리모컨은 그렇게 꺼집니다. 안 되면 음소거 버튼을 찾으세요.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">여기서 꼭. 넷플릭스나 삼성 TV 플러스 버튼은, 구독을 안 했으면 결제 화면이 뜰 수 있습니다. 결제하지 마시고 뒤로 누르세요.</p>
+<p class="say">에어컨도 똑같이 물어보세요. 무풍은 바람을 안 쐬고 시원하게, 제습은 습기 뺄 때, 취침은 잘 때 쓰는 기능입니다.</p>
+<p class="say">이제 세탁기 5E, 보일러 02, 리모컨 버튼. 셋 다 사진 한 장에서 시작했습니다.</p>
+</section>
+<section class="blk" id="e2t910">
+<h3 class="bt">9:10</h3>
+<p class="say">오늘 세 가지. 세탁기는 찍어서 원인과 조치, 보일러는 회사 이름 대고 확인, 리모컨은 버튼 이름 익히기.</p>
+<p class="say">에러가 지금 안 떠 있어도 됩니다. 세탁기 버튼 사진 찍어 '이 버튼들 뭐야' 물어보세요.</p>
+<p class="say">보일러는 숫자만 찍어 두세요. 기사님 부를 때 그 사진이 제일 빠릅니다.</p>
+<p class="say">구독과 알림, 눌러 두시면 다음 편도 알려 드립니다. 자녀분은 부모님께 보내 드세요.</p>
+<p class="say">다음 시간엔 사진을 아예 안 찍습니다. 폰으로 비추기만 하면 되는데, 이게 제일 신기합니다. 고맙습니다.</p>
+</section>
+    <footer>2편 최종본 · 프롬프터 전문 그대로입니다.</footer>
   </div>
 </section>
 
+<!-- ---------- 탭 3 : 자료 ---------- -->
+<section class="pane p3" role="tabpanel" hidden>
+
+  <div class="card">
+    <p class="lead">🧺 가상 표시창 (촬영용)</p>
+    <div class="two">
+      <button type="button" class="bigyak" id="bigWasher">🧺 세탁기 5E<small>크게 띄우기</small></button>
+      <button type="button" class="bigyak alt" id="bigBoiler">🔥 보일러 02<small>크게 띄우기</small></button>
+    </div>
+    <div class="tipbox">
+      <p>이 화면은 <b>실제 고장이 아니라 이해를 돕기 위해 만든 예시</b>입니다. 영상에서도 그렇게 말하고 넘어갑니다.<br>
+      상표·개인정보 없는 <b>일반형 기기</b>로 만들었어요.</p>
+    </div>
+  </div>
+
+  <div class="card kb">
+    <h2>📷 표시창 찍을 때 팁</h2>
+    <ol>
+      <li>아이패드 <b>밝기 최대</b> + 실내등 켜기 — 화면이 어두우면 숫자가 뭉개집니다</li>
+      <li>폰을 <b>살짝 비스듬히, 한 뼘</b> — 유리 반사가 사라집니다</li>
+      <li>숫자가 <b>화면 가운데</b> 오게, 위아래 여백 조금</li>
+      <li><b>5E는 빨간 글자</b>라 밝은 곳에서도 잘 보입니다. 어두운 방에서 찍으면 더 선명</li>
+      <li>세탁기·보일러 <b>본체가 함께 보이게</b> 찍으면 회사 이름 설명하기 좋습니다</li>
+    </ol>
+  </div>
+
+  <div class="card kb">
+    <h2>☎️ AS 번호 · 안전선</h2>
+    <ol>
+      <li>삼성전자서비스 <b>1588-3366</b> / LG전자 <b>1544-7777</b></li>
+      <li>경동나비엔 <b>1588-1144</b> / 린나이 <b>1544-3651</b></li>
+      <li>화면 자막으로 띄우고, 대사에서는 세탁기 구간만 번호를 읽습니다</li>
+    </ol>
+    <div class="warnline">
+      <p><b>가스 냄새가 나면</b> 불·스위치·휴대폰을 만지지 말고, 손 닿는 가스 밸브만 잠근 뒤 창문을 손으로 열고 <b>밖에서 119</b> 또는 가스 회사에 전화하세요.<br>
+      세탁기는 <b>전원 뽑고</b> 필터만. 뒷판·윗판 나사는 풀지 않습니다.</p>
+    </div>
+  </div>
+
+  <div class="card kb">
+    <h2>📲 사파리 팁</h2>
+    <ol>
+      <li>사파리 아래 <b>공유 → 홈 화면에 추가</b> 해 두면 주소창 없이 전체화면으로 열립니다</li>
+      <li>촬영 중 화면 꺼짐 방지: <b>설정 → 화면 및 밝기 → 자동 잠금 → 안 함</b></li>
+      <li>표시창을 띄운 채로 <b>화면을 꾹 눌러 캡처</b>해 두면 편집할 때 편합니다</li>
+    </ol>
+  </div>
+
+</section>
+</div>
+
+
+<!-- ================= 3편 ================= -->
+<div class="epwrap" id="ep3" hidden>
+<!-- ---------- 탭 1 : 손 순서표 ---------- -->
+<section class="pane p1" role="tabpanel">
+  <div class="card rules">
+    <p class="lead">🎬 촬영 전 — 이 다섯가지만 지키면 됩니다</p>
+    <ul>
+      <li>톡 하고 나면 <b>손 떼고 3초 멈추기</b> — 시청자가 따라 할 시간입니다.</li>
+      <li><b>로그인·본인 확인 화면부터는 녹화 중지</b> — 성공한 다음 화면부터 다시 찍기.</li>
+      <li>이름·금액은 <b>검은 박스로 완전 가림</b> (흐림 처리 ❌). 가릴 곳이 많으면 <b>예시 화면</b>으로 대체.</li>
+      <li>한 번에 다 찍지 말고 <b>구간마다 녹화를 새로</b> 시작하세요 (B1~B6).</li>
+      <li>화면 녹화 오디오는 <b>‘미디어 및 마이크’</b> — 내 목소리와 앱 소리 <b>둘 다</b>.</li>
+    </ul>
+  </div>
+
+  <div class="bar">
+    <span class="cnt" data-cnt="3">체크 0 / 52</span>
+    <button type="button" class="reset" data-reset="3">체크 모두 지우기</button>
+  </div>
+
+<section class="sect">
+<h2><span class="gb">1구간</span> 준비 — 새 앱으로 바꾸기 + 글씨 키우기 <small>0:55 ~ 2:30</small></h2>
+<ol class="steps">
+<li><label><input type="checkbox" data-k="s1-1" aria-label="3편 1구간 1단계"><span class="n">1</span><span class="tx">기존 <b>손택스 아이콘</b>은 지우지 않기 — 그대로 업데이트하면 됨</span></label></li>
+<li><label><input type="checkbox" data-k="s1-2" aria-label="3편 1구간 2단계"><span class="n">2</span><span class="tx">플레이스토어 → 검색창에 <b>국세청 홈택스</b></span></label></li>
+<li><label><input type="checkbox" data-k="s1-3" aria-label="3편 1구간 3단계"><span class="n">3</span><span class="tx">앱 정보에서 <b>개발자 ‘국세청’</b> · 다운로드 1,000만+ 확인 (사칭 앱 주의) ⏸</span></label></li>
+<li><label><input type="checkbox" data-k="s1-4" aria-label="3편 1구간 4단계"><span class="n">4</span><span class="tx"><b>업데이트(또는 설치)</b> 톡 → 열기 → 파란 첫 화면</span></label></li>
+<li><label><input type="checkbox" data-k="s1-5" aria-label="3편 1구간 5단계"><span class="n">5</span><span class="tx">맨 위 <b>검색창</b> — 오늘의 핵심 ⏸</span></label></li>
+<li><label><input type="checkbox" data-k="s1-6" aria-label="3편 1구간 6단계"><span class="n">6</span><span class="tx">아래 탭 5개(홈 · 나의홈택스 · 통합검색 · 챗봇 · 전체메뉴) — 오늘은 <b>두 개만</b></span></label></li>
+<li><label><input type="checkbox" data-k="s1-7" aria-label="3편 1구간 7단계"><span class="n">7</span><span class="tx">폰 설정 → <b>디스플레이 → 글자 크기</b> 한 단계만 올리기 ⏸</span></label></li>
+<li><label><input type="checkbox" data-k="s1-8" aria-label="3편 1구간 8단계"><span class="n">8</span><span class="tx">영상 멈추고 직접 해 보기 → <b>유튜브로 돌아와 재생</b></span></label></li>
+</ol></section>
+<section class="sect">
+<h2><span class="gb">2구간</span> ① 말로 찾기 (AI검색) <small>2:30 ~ 4:30</small></h2>
+<ol class="steps">
+<li><label><input type="checkbox" data-k="s2-1" aria-label="3편 2구간 1단계"><span class="n">1</span><span class="tx">검색창 왼쪽 <b>AI검색ON</b>, 오른쪽 <b>마이크</b> 톡 ⏸</span></label></li>
+<li><label><input type="checkbox" data-k="s2-2" aria-label="3편 2구간 2단계"><span class="n">2</span><span class="tx">(처음이면) 마이크 권한 → <b>앱 사용 중에만 허용</b></span></label></li>
+<li><label><input type="checkbox" data-k="s2-3" aria-label="3편 2구간 3단계"><span class="n">3</span><span class="tx">말하기: <b>연말정산 미리보기 어디서 해요?</b> — 한 문장이면 끝</span></label></li>
+<li><label><input type="checkbox" data-k="s2-4" aria-label="3편 2구간 4단계"><span class="n">4</span><span class="tx">말 끝나면 <b>빨간 네모(정지)</b> 톡 ⏸</span></label></li>
+<li><label><input type="checkbox" data-k="s2-5" aria-label="3편 2구간 5단계"><span class="n">5</span><span class="tx"><b>AI 요약 답변</b> 나오면 읽지 말고 기다리기</span></label></li>
+<li><label><input type="checkbox" data-k="s2-6" aria-label="3편 2구간 6단계"><span class="n">6</span><span class="tx">답변 아래 <b>‘메뉴’ 목록</b>이 진짜 답 — 가는 길이 적혀 있음 ⏸</span></label></li>
+<li><label><input type="checkbox" data-k="s2-7" aria-label="3편 2구간 7단계"><span class="n">7</span><span class="tx">메뉴 한 줄 톡 → <b>그 화면으로 바로 이동</b></span></label></li>
+<li><label><input type="checkbox" data-k="s2-8" aria-label="3편 2구간 8단계"><span class="n">8</span><span class="tx">답변의 <b>기준 연도</b> 한 번 보기 (작년 기준이 섞일 수 있음)</span></label></li>
+<li><label><input type="checkbox" data-k="s2-9" aria-label="3편 2구간 9단계"><span class="n">9</span><span class="tx">⚠️ 검색창에 <b>주민번호 · 계좌번호 · 카드번호 ❌</b></span></label></li>
+<li><label><input type="checkbox" data-k="s2-10" aria-label="3편 2구간 10단계"><span class="n">10</span><span class="tx">아래 <b>챗봇 탭</b>은 상담용 — 검색창은 길 안내 (역할이 다름)</span></label></li>
+<li><label><input type="checkbox" data-k="s2-11" aria-label="3편 2구간 11단계"><span class="n">11</span><span class="tx">영상 멈추고 <b>직접 한 번</b> 물어보기</span></label></li>
+</ol></section>
+<section class="sect">
+<h2><span class="gb">3구간</span> ② 로그인 → 내 예상 환급 <small>4:30 ~ 8:35</small></h2>
+<ol class="steps">
+<li><label><input type="checkbox" data-k="s3-1" aria-label="3편 3구간 1단계"><span class="n">1</span><span class="tx">자막 카드: <b>월급 받는 분 화면</b> — 연금만 받으면 해당 없음 ⏸</span></label></li>
+<li><label><input type="checkbox" data-k="s3-2" aria-label="3편 3구간 2단계"><span class="n">2</span><span class="tx"><b>로그인</b> 톡 → 방법 여럿 → <b>인증서 없어도 됨</b></span></label></li>
+<li><label><input type="checkbox" data-k="s3-3" aria-label="3편 3구간 3단계"><span class="n">3</span><span class="tx"><b>간편인증</b> 고르기 (카톡 · 네이버 · PASS · 토스)</span></label></li>
+<li><label><input type="checkbox" data-k="s3-4" aria-label="3편 3구간 4단계"><span class="n">4</span><span class="tx">카톡에서 <b>확인 → 비밀번호·지문</b> → 홈택스 복귀 → <b>인증 완료</b> ⏸</span></label></li>
+<li><label><input type="checkbox" data-k="s3-5" aria-label="3편 3구간 5단계"><span class="n">5</span><span class="tx">⚠️ <b>본인 확인 화면부터는 녹화 중지</b> — 성공한 다음 화면부터 다시</span></label></li>
+<li><label><input type="checkbox" data-k="s3-6" aria-label="3편 3구간 6단계"><span class="n">6</span><span class="tx">로그인 후 <b>이번 달 할 일</b> 카드 → 연말정산</span></label></li>
+<li><label><input type="checkbox" data-k="s3-7" aria-label="3편 3구간 7단계"><span class="n">7</span><span class="tx">말로 찾은 <b>그 길로</b> 들어가기</span></label></li>
+<li><label><input type="checkbox" data-k="s3-8" aria-label="3편 3구간 8단계"><span class="n">8</span><span class="tx">⚠️ <b>이름 · 금액 전부 가림</b> (가릴 곳 많으면 예시 화면으로 대체)</span></label></li>
+<li><label><input type="checkbox" data-k="s3-9" aria-label="3편 3구간 9단계"><span class="n">9</span><span class="tx">자막: <b>정확한 미리보기 = 컴퓨터 홈택스 · 12/18까지</b></span></label></li>
+<li><label><input type="checkbox" data-k="s3-10" aria-label="3편 3구간 10단계"><span class="n">10</span><span class="tx">예상세액 계산 → <b>예시 금액</b>으로 입력 ⏸</span></label></li>
+<li><label><input type="checkbox" data-k="s3-11" aria-label="3편 3구간 11단계"><span class="n">11</span><span class="tx">총급여는 <b>지급명세서 1년 합계</b> (한 달 월급 ❌)</span></label></li>
+<li><label><input type="checkbox" data-k="s3-12" aria-label="3편 3구간 12단계"><span class="n">12</span><span class="tx">결과 화면 <b>‘환급’ / ‘납부’ 글자</b> 보기 (부호보다 글자)</span></label></li>
+<li><label><input type="checkbox" data-k="s3-13" aria-label="3편 3구간 13단계"><span class="n">13</span><span class="tx">10~12월 카드 사용액은 <b>직접 입력</b> 칸</span></label></li>
+<li><label><input type="checkbox" data-k="s3-14" aria-label="3편 3구간 14단계"><span class="n">14</span><span class="tx">12/31까지 3가지: <b>연금저축·IRP / 주택청약 / 카드</b> ⏸</span></label></li>
+<li><label><input type="checkbox" data-k="s3-15" aria-label="3편 3구간 15단계"><span class="n">15</span><span class="tx">조건: 주택청약 = <b>무주택 세대주 · 총급여 7천 이하</b> ⏸</span></label></li>
+<li><label><input type="checkbox" data-k="s3-16" aria-label="3편 3구간 16단계"><span class="n">16</span><span class="tx">연금저축·IRP = <b>55세 · 5년</b>, 그전에 깨면 세금 <b>도로 냅니다</b> ⏸</span></label></li>
+<li><label><input type="checkbox" data-k="s3-17" aria-label="3편 3구간 17단계"><span class="n">17</span><span class="tx"><b>낼 세금 0원이면 환급 0원</b></span></label></li>
+<li><label><input type="checkbox" data-k="s3-18" aria-label="3편 3구간 18단계"><span class="n">18</span><span class="tx">가상 문자: 환급금 링크 = <b>100% 사기</b></span></label></li>
+<li><label><input type="checkbox" data-k="s3-19" aria-label="3편 3구간 19단계"><span class="n">19</span><span class="tx">국세청 카톡 알림도 <b>링크 말고 앱을 직접</b></span></label></li>
+<li><label><input type="checkbox" data-k="s3-20" aria-label="3편 3구간 20단계"><span class="n">20</span><span class="tx">링크 눌렀으면 <b>비행기 모드 → 118</b> · 돈 나갔으면 <b>은행 지급정지 · 112</b></span></label></li>
+<li><label><input type="checkbox" data-k="s3-21" aria-label="3편 3구간 21단계"><span class="n">21</span><span class="tx">공용·중고 폰이면 <b>로그아웃</b> ⏸</span></label></li>
+</ol></section>
+<section class="sect">
+<h2><span class="gb">4구간</span> 보너스 — 제미나이에게 물어보기 <small>8:35 ~ 9:45</small></h2>
+<ol class="steps">
+<li><label><input type="checkbox" data-k="s4-1" aria-label="3편 4구간 1단계"><span class="n">1</span><span class="tx">따라 하지 않기 — <b>이런 것도 된다</b> 정도로만</span></label></li>
+<li><label><input type="checkbox" data-k="s4-2" aria-label="3편 4구간 2단계"><span class="n">2</span><span class="tx">홈 → <b>별 모양</b> → 새 대화</span></label></li>
+<li><label><input type="checkbox" data-k="s4-3" aria-label="3편 4구간 3단계"><span class="n">3</span><span class="tx">질문: <b>연금저축이랑 고향사랑기부제, 세금 잘 모르는 사람한테 설명하듯 쉽게 정리해 줘. 올해 안에 하면 좋은 것 위주로.</b></span></label></li>
+<li><label><input type="checkbox" data-k="s4-4" aria-label="3편 4구간 4단계"><span class="n">4</span><span class="tx">답변에서 <b>10만원 · 12/31</b> 부분 짚기</span></label></li>
+<li><label><input type="checkbox" data-k="s4-5" aria-label="3편 4구간 5단계"><span class="n">5</span><span class="tx">자막: <b>AI 답 < 국세청 안내</b></span></label></li>
+<li><label><input type="checkbox" data-k="s4-6" aria-label="3편 4구간 6단계"><span class="n">6</span><span class="tx">국세청 안내 캡처로 마무리 (600 / 900만원 · 12% / 15%)</span></label></li>
+</ol></section>
+<section class="sect">
+<h2><span class="gb">5구간</span> 복습 · 126 · 구독 <small>9:45 ~ 10:55</small></h2>
+<ol class="steps">
+<li><label><input type="checkbox" data-k="s5-1" aria-label="3편 5구간 1단계"><span class="n">1</span><span class="tx">세 과업 카드 → <b>3초 멈춤</b></span></label></li>
+<li><label><input type="checkbox" data-k="s5-2" aria-label="3편 5구간 2단계"><span class="n">2</span><span class="tx">검색창 하나만 크게 → <b>3초 멈춤</b></span></label></li>
+<li><label><input type="checkbox" data-k="s5-3" aria-label="3편 5구간 3단계"><span class="n">3</span><span class="tx">달력 <b>12/18 → 12/31</b> (미리보기 마감 ≠ 절세 마감)</span></label></li>
+<li><label><input type="checkbox" data-k="s5-4" aria-label="3편 5구간 4단계"><span class="n">4</span><span class="tx">126 자막 (평일 9~18시)</span></label></li>
+<li><label><input type="checkbox" data-k="s5-5" aria-label="3편 5구간 5단계"><span class="n">5</span><span class="tx">구독 · 알림 버튼 강조</span></label></li>
+<li><label><input type="checkbox" data-k="s5-6" aria-label="3편 5구간 6단계"><span class="n">6</span><span class="tx">다음 편 카드(비추기만) → <b>3초 멈춤</b></span></label></li>
+</ol></section>
+</section>
+
+<!-- ---------- 탭 2 : 큰 글씨 대본 ---------- -->
+<section class="pane p2" role="tabpanel" hidden>
+  <div class="scriptbar">
+    <div class="in">
+      <span class="lbl">대본 글씨 크기</span>
+      <button type="button" class="fbtn" data-font="down" aria-label="글씨 작게">A－</button>
+      <button type="button" class="fbtn" data-font="up" aria-label="글씨 크게">A＋</button>
+    </div>
+  </div>
+  <div class="scriptWrap">
+    <div class="jumps">
+<button type="button" class="jump" data-to="e3t000">0:00</button>
+<button type="button" class="jump" data-to="e3t055">0:55</button>
+<button type="button" class="jump" data-to="e3t230">2:30</button>
+<button type="button" class="jump" data-to="e3t430">4:30</button>
+<button type="button" class="jump" data-to="e3t835">8:35</button>
+<button type="button" class="jump" data-to="e3t945">9:45</button>
+    </div>
+    <div class="legend">
+      <p><b>읽는 법</b> · <b>//</b> = 숨 고르기 · <b>( )</b> = 읽지 말고 그 동작만 · <b>【 】</b> = 화면 자막으로만 · <b>1초에 3.5~4자</b>, 문장 끝 흐리지 않기 · <b>⏸</b> 자리에서 3~5초 쉬기</p>
+    </div>
+<section class="blk" id="e3t000">
+<h3 class="bt">0:00</h3>
+<p class="dir">(검색창 클로즈업 1.5초)</p>
+<p class="dir">(내 말소리 "연말정산 미리보기…" → 결과 화면 2~3초)</p>
+<p class="say">방금 저, 한 글자도 안 쳤습니다. 말로 물었더니 찾아 줬어요.</p>
+<p class="say">12월 10일부터 국세청 앱이 완전히 새로 바뀌었습니다. 이름도 손택스에서 홈택스 앱으로요.</p>
+<p class="say">오늘은 세 가지. 새 앱으로 바꾸기, 말로 찾기, 내 환급 확인하는 길.</p>
+<p class="say">12월 18일. 연말정산 미리보기는 딱 그날까지입니다.</p>
+<p class="say">폰 옆에 두시고, 저 따라 한 번만 눌러 보세요.</p>
+</section>
+<section class="blk" id="e3t055">
+<h3 class="bt">0:55</h3>
+<p class="say">먼저 앱. 예전에 쓰시던 손택스, 지우지 마세요. 그 앱을 그대로 업데이트하면 됩니다.</p>
+<p class="say">플레이스토어를 열고, 위쪽 검색창에 '국세청 홈택스'라고 치세요.</p>
+<p class="say">여기서 꼭. 개발자가 국세청인지 보세요. 다운로드도 1,000만이 넘습니다. 이름만 비슷한 앱이 아주 많습니다.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">업데이트, 또는 설치를 누르고 잠깐 기다리면, 파란 홈택스 화면이 열립니다.</p>
+<p class="say">이게 새 화면입니다. 맨 위 이 검색창, 여기가 오늘의 핵심입니다.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">예전엔 메뉴가 980개였습니다. 이제 460개인데, 그래도 많습니다. 그래서 오늘은 메뉴를 외우지 않습니다.</p>
+<p class="say">아래에는 탭이 다섯 개. 홈, 나의홈택스, 통합검색, 챗봇, 전체메뉴. 외우지 않으셔도 됩니다. 오늘은 두 개만 씁니다.</p>
+<p class="say">글씨가 작죠. 폰 설정에서 디스플레이, 글자 크기와 스타일로 들어가 한 단계만 올리세요. 많이 올리면 버튼이 아래로 밀려서 안 보입니다.<span class="pause">⏸ 3~5초</span></p>
+<p class="dir">앱 안에도 글자 크기 설정이 있을 수 있어요. 전체메뉴 → 설정에 있으면 그것도 됩니다</p>
+<p class="say">여기서 영상 잠깐 멈추고, 지금 한 번 바꿔 보세요. 끝나면 유튜브로 돌아와 재생을 누르면 됩니다.</p>
+</section>
+<section class="blk" id="e3t230">
+<h3 class="bt">2:30</h3>
+<p class="say">이제 말로 찾아봅니다. 검색창 왼쪽에 AI검색 온, 오른쪽에 마이크. 마이크를 누르세요. 글씨 크기를 키우셨으면 위치가 조금 달라도 마이크 모양을 찾으시면 됩니다.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">처음 한 번은 마이크를 써도 되냐고 물어봅니다. 앱 사용 중에만 허용을 누르세요.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">그리고 이렇게 말하세요. 연말정산 미리보기 어디서 해요? 딱 한 문장이면 됩니다.</p>
+<p class="say">말이 끝나면 빨간 네모, 정지를 누르세요. 가만히 있어도 알아서 끝나기도 합니다.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">몇 초 걸립니다. 조급해하지 마세요. 자, AI 요약 답변이 나왔습니다. 어려운 말 없이 두세 줄로 정리해 줍니다.</p>
+<p class="say">그런데 더 중요한 게 이겁니다. 메뉴. 여기에 그 화면까지 가는 길이 그대로 적혀 있습니다.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">눌러 보면 그 화면으로 바로 갑니다. 메뉴 이름을 몰라도 되고, 어디 숨었는지 찾지 않아도 됩니다.</p>
+<p class="say">답에 기준일이 적혀 있으면 한 번 보세요. 세법은 해마다 바뀌어서, 지난해 기준 안내가 섞여 나올 수 있습니다.</p>
+<p class="say">여기서 꼭. 이 검색창은 상담 창이 아닙니다. 주민등록번호, 계좌번호, 카드번호는 절대 넣지 마세요.</p>
+<p class="say">아래에 챗봇 탭도 있습니다. 챗봇은 물어보고 답을 받는 상담, 위 검색창은 갈 길을 찾아 주는 안내입니다.</p>
+<p class="say">여기서 영상 멈추고, 직접 한 번 물어보세요. 안 되면 다음 장면부터 다시 보시면 됩니다.<span class="pause">⏸ 3~5초</span></p>
+</section>
+<section class="blk" id="e3t430">
+<h3 class="bt">4:30</h3>
+<p class="say">세 번째, 이게 진짜 목적입니다. 내 돈이 얼마나 돌아오는지.</p>
+<p class="dir">(자막 카드 5초)</p>
+<p class="say">먼저, 이건 월급 받는 분들 화면입니다. 연금만 받으시면 이 미리보기는 해당이 없습니다.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">예상 환급은 로그인해야 보입니다. 로그인을 누르면 방법이 여럿 나오는데, 인증서가 없어도 됩니다.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">간편인증을 고르세요. 카카오톡, 네이버, PASS, 토스. 이름과 생년월일, 휴대폰 번호를 넣습니다.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">카톡이나 PASS에서 확인을 누르고, 비밀번호나 지문을 한 번 넣습니다. 다시 홈택스로 돌아와 인증 완료를 눌러야 끝납니다.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">여기서 꼭. 본인 확인 화면부터는 찍지 마세요. 제 영상도 여기서는 화면을 가렸습니다.</p>
+<p class="say">인증이 끝나면 내 이름이 뜨고, 이번 달에 할 일이 먼저 나옵니다. 12월이라 연말정산이 맨 위에 있습니다.</p>
+<p class="say">아까 말로 찾은 그 길로 들어가 봅니다.</p>
+<p class="say">제 화면은 사람마다 다르고, 숫자는 제 것이라 가렸습니다.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">정확한 미리보기는 컴퓨터에서, 12월 18일까지입니다. 폰에서는 예상세액 계산으로 대략 봅니다.</p>
+<p class="say">금액은 예시로 넣습니다. 총급여, 이미 낸 세금, 카드 사용액, 공제 항목을 화면이 시키는 순서대로 채웁니다.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">총급여는 작년에 회사에서 받은 지급명세서에 있습니다. 한 달 월급이 아니라 1년 합계입니다.</p>
+<p class="say">화면에 환급이라고 쓰였으면 돌려받는 것, 납부라고 쓰였으면 더 내는 것입니다. 예상이고, 확정은 내년 1월입니다.</p>
+<p class="say">10월부터 12월까지 쓸 돈은 직접 넣는 칸입니다. 카드사가 아직 안 보낸 내역은 1월 간소화에서 다시 나옵니다.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">12월 31일까지 바꿀 수 있는 건 세 가지. 연금저축이나 IRP 더 넣기, 주택청약 넣기, 카드 쓸 곳 바꾸기.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">여기서 꼭. 주택청약은 집이 없고 세대주이면서 총급여 7,000만원 이하인 분만 됩니다.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">연금저축과 IRP는 55세가 넘고 5년이 지나야 연금으로 받습니다. 그전에 깨면, 공제받은 세금을 도로 내야 합니다.<span class="pause">⏸ 3~5초</span></p>
+<p class="say">그리고 셋 다, 올해 낼 세금이 있는 분 이야기입니다. 낼 세금이 없으면 넣어도 돌려받을 게 없습니다.</p>
+<p class="say">환급금이 있다며 문자로 링크를 보내는 건 전부 사기입니다. 국세청은 일반 문자로 링크를 보내지 않습니다.</p>
+<p class="say">국세청 알림은 카톡으로도 오고, 거기에도 버튼이 붙습니다. 그래서 더 헷갈립니다. 어떤 메시지든 링크는 누르지 말고 앱을 직접 여세요.</p>
+<p class="say">계좌 비밀번호나 인증서 암호는 묻지 않습니다. 링크를 눌렀으면 먼저 비행기 모드로 인터넷을 끊고 118에 전화하세요. 돈이 나갔으면 은행 지급정지와 112입니다.</p>
+<p class="say">마지막으로, 공용 폰이나 중고 폰이면 다 보시고 오른쪽 위 로그아웃을 꼭 누르세요.<span class="pause">⏸ 3~5초</span></p>
+</section>
+<section class="blk" id="e3t835">
+<h3 class="bt">8:35</h3>
+<p class="say">마지막은 보너스입니다. 따라 하지 마시고, 이런 것도 된다, 정도로만 보세요.</p>
+<p class="dir">(질문 자막 카드 5초)</p>
+<p class="say">연금저축이랑 고향사랑기부제, 세금 잘 모르는 사람한테 설명하듯 쉽게 정리해 줘. 올해 안에 하면 좋은 것 위주로.</p>
+<p class="say">숫자랑 조건이 한 번에 정리됩니다. 표로도 나오고요.</p>
+<p class="say">고향사랑기부는 10만원까지는 낸 돈이 거의 다 세금에서 빠지고, 답례품도 옵니다. 연금저축은 12월 31일까지 넣어야 올해 것으로 쳐 줍니다.</p>
+<p class="say">여기서 꼭. 세액공제 비율은 구간마다 다르고, 해마다 바뀝니다. 제미나이 답보다 국세청 안내를 먼저 보세요.</p>
+<p class="say">연금저축은 한 해 600만원까지, IRP까지 합쳐 900만원까지. 공제율은 총급여에 따라 12퍼센트나 15퍼센트입니다. 이건 제미나이가 아니라 국세청 기준입니다.</p>
+</section>
+<section class="blk" id="e3t945">
+<h3 class="bt">9:45</h3>
+<p class="say">오늘 세 가지. 새 앱으로 바꾸기, 말로 찾기, 내 환급 확인. 셋 다 폰에서 시작하고, 정확한 계산만 컴퓨터가 편합니다.</p>
+<p class="say">다 잊으셔도 됩니다. 오늘 하나만. 검색창에 말로 한 번 물어보세요. 그거 하나 되면 나머지는 저절로 됩니다.</p>
+<p class="say">그리고 12월 18일은 미리보기가 닫히는 날이지, 절세가 끝나는 날이 아닙니다. 12월 31일까지 넣고 쓰면 내년 1월에 그대로 반영됩니다.</p>
+<p class="say">급하시면 126에 전화하세요. 국세청 상담이고, 평일 아홉 시부터 여섯 시까지입니다.</p>
+<p class="say">구독과 알림, 눌러 두시면 다음 편도 알려 드립니다. 자녀분은 부모님께 보내 드세요.</p>
+<p class="say">다음 시간엔 사진을 아예 안 찍습니다. 폰으로 비추기만 하면 되는데, 이게 제일 신기합니다. 고맙습니다.</p>
+</section>
+    <footer>3편 최종본 · 프롬프터 전문 그대로입니다.</footer>
+  </div>
+</section>
+
+<!-- ---------- 탭 3 : 자료 ---------- -->
+<section class="pane p3" role="tabpanel" hidden>
+
+  <div class="card kb">
+    <h2>🛡️ 이 편의 안전선 5가지</h2>
+    <ol>
+      <li>공식 앱은 스토어에서 개발자 <b>‘국세청’</b> — 이름만 비슷한 앱이 많습니다</li>
+      <li>문자·카톡의 <b>링크는 누르지 말고 앱을 직접</b> 여세요</li>
+      <li><b>낼 세금이 있어야 환급</b>이 있습니다 (0원이면 0원)</li>
+      <li>연금저축·IRP는 <b>묶이는 돈</b> — 55세·5년, 그전에 깨면 세금을 도로 냅니다</li>
+      <li><b>AI 답보다 국세청 안내</b>가 우선 (기준 연도가 섞입니다)</li>
+    </ol>
+    <div class="warnline">
+      <p>급하면 <b>126</b>(국세청 상담 · 평일 9~18시) · 링크를 눌렀으면 <b>118</b> · 돈이 나갔으면 <b>은행 지급정지 · 112</b></p>
+    </div>
+  </div>
+
+  <div class="card kb">
+    <h2>🙈 개인정보 — 이 편이 제일 중요합니다</h2>
+    <ol>
+      <li><b>로그인 화면부터는 끊어 찍기</b> — 인증 넘어가는 순간은 녹화 중지</li>
+      <li>로그인 후 <b>“○○님”</b> 이름은 편집에서 <b>완전 가림</b></li>
+      <li>총급여·기납부세액·환급액은 전부 가림. 가릴 곳이 많으면 <b>예시 카드</b>로 대체</li>
+      <li>간편인증은 생년월일·휴대폰 번호만. <b>주민번호 전체 화면은 찍지 않기</b></li>
+      <li>촬영 후 검색창 <b>최근 검색어 삭제</b></li>
+      <li>마지막 <b>로그아웃 장면은 실제로 로그아웃</b>해서 찍기</li>
+    </ol>
+  </div>
+
+  <div class="card kb">
+    <h2>📝 촬영 전 폰에서 확인할 것 (대사가 바뀌는 곳)</h2>
+    <ol>
+      <li>로그아웃 상태에서도 <b>AI검색</b>이 되는지</li>
+      <li>AI검색 결과에 <b>‘메뉴’ 목록</b>이 뜨는지</li>
+      <li><b>연말정산 미리보기</b>가 앱에서 열리는지</li>
+      <li>결과 화면이 <b>‘환급/납부’ 글자</b>인지, 부호인지</li>
+      <li>간편인증 마지막에 <b>‘인증 완료’</b> 버튼이 있는지</li>
+      <li>로그아웃 버튼 위치 · 앱 자체 글자 크기 설정 유무</li>
+    </ol>
+    <div class="tipbox">
+      <p>확인 결과에 따라 <b>대본 6곳</b>이 바뀝니다. 바뀐 문장은 사기캐에게 알려 주세요 — 이 페이지 대본도 같이 고칩니다.</p>
+    </div>
+  </div>
+
+  <div class="card kb">
+    <h2>📲 사파리 팁</h2>
+    <ol>
+      <li>사파리 아래 <b>공유 → 홈 화면에 추가</b> 해 두면 주소창 없이 전체화면으로 열립니다</li>
+      <li>촬영 중 화면 꺼짐 방지: <b>설정 → 화면 및 밝기 → 자동 잠금 → 안 함</b></li>
+    </ol>
+  </div>
+
+</section>
+</div>
+
 </main>
 
-<div class="overlay" id="overlay" hidden>
+<!-- 가상 약봉투 -->
+<div class="overlay" id="ovYak" hidden>
   <div class="pic" role="img" aria-label="가상 약봉투 이미지"></div>
-  <button type="button" class="ovclose" id="ovclose">닫기 ✕</button>
+  <button type="button" class="ovclose" data-close>닫기 ✕</button>
+</div>
+
+<!-- 가상 표시창 (세탁기·보일러) -->
+<div class="overlay" id="ovDisp" hidden>
+  <div class="ovsw" id="dispSw">
+    <button type="button" class="on" data-img="washer-5e.jpg">세탁기 5E</button>
+    <button type="button" data-img="boiler-02.jpg">보일러 02</button>
+  </div>
+  <div class="pic" role="img" aria-label="가상 표시창 이미지"></div>
+  <button type="button" class="ovclose" data-close>닫기 ✕</button>
+</div>
+
+<!-- 가상 문자 -->
+<div class="overlay" id="ovSms" hidden>
+  <div class="ovsw" id="smsSw">
+    <button type="button" class="on" data-img="sms-delivery.png">택배 반송</button>
+    <button type="button" data-img="sms-obituary.png">부고 알림</button>
+  </div>
+  <div class="pic" role="img" aria-label="가상 문자 이미지"></div>
+  <button type="button" class="ovclose" data-close>닫기 ✕</button>
 </div>
 
 <script>
@@ -449,69 +1039,123 @@
   function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 
-  /* ---------- 탭 ---------- */
-  var tabs = document.querySelectorAll(".tab");
-  var panes = [document.getElementById("pane1"), document.getElementById("pane2"), document.getElementById("pane3")];
-  function showTab(n, save) {
-    var i;
-    for (i = 0; i < tabs.length; i++) {
-      var on = (String(i + 1) === String(n));
-      tabs[i].className = on ? "tab on" : "tab";
-      tabs[i].setAttribute("aria-selected", on ? "true" : "false");
-      panes[i].hidden = !on;
+  var META = {
+    "1": {t: "폰나들이 1편 · 촬영 도우미", s: "약봉투 · 수입과자 · 수상한 문자", tab3: "약봉투 · 문자", btn: "💊 약봉투 크게 띄우기", act: "yak"},
+    "2": {t: "폰나들이 2편 · 촬영 도우미", s: "세탁기 5E · 보일러 02 · 리모컨", tab3: "가상 표시창", btn: "🧺 표시창 크게 띄우기", act: "disp"},
+    "3": {t: "폰나들이 3편 · 촬영 도우미", s: "새 홈택스 앱 · 연말정산", tab3: "안전 · 준비", btn: "", act: ""}
+  };
+
+  var epBtns = document.querySelectorAll(".ep");
+  var tabBtns = document.querySelectorAll(".tab");
+  var lb3 = document.getElementById("lb3");
+  var ttl = document.getElementById("ttl");
+  var ttlSub = document.getElementById("ttlSub");
+  var bigBtn = document.getElementById("bigBtn");
+  var curEp = "1";
+  function pk(ep) { return "pnnn_ep0" + ep + "_"; }
+
+  function epEl(n) { return document.getElementById("ep" + n); }
+
+  function paintTabs() {
+    var n = curEp, i;
+    for (i = 0; i < epBtns.length; i++) {
+      epBtns[i].className = epBtns[i].getAttribute("data-ep") === n ? "ep on" : "ep";
     }
-    if (save) store("pnnn_ep01_tab", n);
-    window.scrollTo(0, 0);
-  }
-  for (var t = 0; t < tabs.length; t++) {
-    tabs[t].onclick = function () { showTab(this.getAttribute("data-p"), true); };
+    var m = META[n];
+    ttl.firstChild.nodeValue = m.t;
+    ttlSub.textContent = m.s;
+    lb3.textContent = m.tab3;
+    if (m.btn) { bigBtn.hidden = false; bigBtn.textContent = m.btn; bigBtn.setAttribute("data-act", m.act); }
+    else { bigBtn.hidden = true; }
   }
 
-  /* ---------- 체크박스 ---------- */
-  var boxes = document.querySelectorAll("ol.steps input[type=checkbox]");
-  var cnt = document.getElementById("cnt");
-  var total = boxes.length;
-  function refresh() {
-    var done = 0;
-    for (var i = 0; i < boxes.length; i++) {
-      var li = boxes[i].parentNode.parentNode;
-      if (boxes[i].checked) { done++; li.className = "done"; } else { li.className = ""; }
+  function showTab(p, save) {
+    var panes = epEl(curEp).querySelectorAll(".pane"), i;
+    for (i = 0; i < panes.length; i++) {
+      panes[i].hidden = !panes[i].className.match("\\bp" + p + "\\b");
     }
-    cnt.innerHTML = "체크 " + done + " / " + total;
+    for (i = 0; i < tabBtns.length; i++) {
+      var on = tabBtns[i].getAttribute("data-p") === String(p);
+      tabBtns[i].className = on ? "tab on" : "tab";
+      tabBtns[i].setAttribute("aria-selected", on ? "true" : "false");
+    }
+    if (save) store(pk(curEp) + "tab", p);
+    window.scrollTo(0, 0);
+    fixSticky();
   }
-  for (var b = 0; b < boxes.length; b++) {
-    boxes[b].checked = (read("pnnn_ep01_" + boxes[b].getAttribute("data-k")) === "1");
-    boxes[b].onchange = function () {
-      store("pnnn_ep01_" + this.getAttribute("data-k"), this.checked ? "1" : "0");
+
+  function showEp(n, save) {
+    var i;
+    for (i = 1; i <= 3; i++) {
+      var el = epEl(String(i));
+      if (el) el.hidden = (String(i) !== String(n));
+    }
+    curEp = String(n);
+    paintTabs();
+    var last = read(pk(curEp) + "tab") || "1";
+    showTab(last, false);
+    if (save) store("pnnn_ep", curEp);
+    fixSticky();
+  }
+
+  for (var e = 0; e < epBtns.length; e++) {
+    epBtns[e].onclick = function () { showEp(this.getAttribute("data-ep"), true); };
+  }
+  for (var tb = 0; tb < tabBtns.length; tb++) {
+    tabBtns[tb].onclick = function () { showTab(this.getAttribute("data-p"), true); };
+  }
+
+  /* ---------- 체크박스 (편별로 저장 키 분리) ---------- */
+  function initChecks(ep) {
+    var root = epEl(ep);
+    var boxes = root.querySelectorAll("ol.steps input[type=checkbox]");
+    var cnt = root.querySelector(".cnt");
+    var reset = root.querySelector(".reset");
+    if (!boxes.length) return;
+    var total = boxes.length;
+    function refresh() {
+      var done = 0;
+      for (var i = 0; i < boxes.length; i++) {
+        var li = boxes[i].parentNode.parentNode;
+        if (boxes[i].checked) { done++; li.className = "done"; } else { li.className = ""; }
+      }
+      if (cnt) cnt.innerHTML = "체크 " + done + " / " + total;
+    }
+    for (var b = 0; b < boxes.length; b++) {
+      boxes[b].checked = (read(pk(ep) + boxes[b].getAttribute("data-k")) === "1");
+      boxes[b].onchange = function () {
+        store(pk(ep) + this.getAttribute("data-k"), this.checked ? "1" : "0");
+        refresh();
+      };
+    }
+    refresh();
+    if (reset) reset.onclick = function () {
+      if (!window.confirm("체크 표시를 모두 지울까요?")) return;
+      for (var i = 0; i < boxes.length; i++) {
+        boxes[i].checked = false;
+        store(pk(ep) + boxes[i].getAttribute("data-k"), "0");
+      }
       refresh();
     };
   }
-  refresh();
-  document.getElementById("resetChecks").onclick = function () {
-    if (!window.confirm("체크 표시를 모두 지울까요?")) return;
-    for (var i = 0; i < boxes.length; i++) {
-      boxes[i].checked = false;
-      store("pnnn_ep01_" + boxes[i].getAttribute("data-k"), "0");
-    }
-    refresh();
-  };
+  initChecks("1"); initChecks("2"); initChecks("3");
 
   /* ---------- 대본 글씨 크기 ---------- */
-  var wrap = document.getElementById("scriptWrap");
   var size = parseInt(read("pnnn_ep01_size"), 10);
   if (!size || size < 18 || size > 48) size = 26;
   function applySize() {
-    wrap.style.setProperty("--ssize", size + "px");
-    wrap.style.fontSize = size + "px";
+    document.documentElement.style.setProperty("--ssize", size + "px");
     store("pnnn_ep01_size", size);
   }
   applySize();
-  document.getElementById("fontUp").onclick = function () {
-    size = Math.min(48, size + 3); applySize();
-  };
-  document.getElementById("fontDown").onclick = function () {
-    size = Math.max(18, size - 3); applySize();
-  };
+  var fb = document.querySelectorAll(".fbtn");
+  for (var f = 0; f < fb.length; f++) {
+    fb[f].onclick = function () {
+      if (this.getAttribute("data-font") === "up") size = Math.min(48, size + 3);
+      else size = Math.max(18, size - 3);
+      applySize();
+    };
+  }
 
   /* ---------- 대본 시간대 이동 ---------- */
   var jumps = document.querySelectorAll(".jump");
@@ -527,41 +1171,78 @@
   /* ---------- 붙박이 높이 자동 맞춤 ---------- */
   function fixSticky() {
     var tb = document.querySelector(".topbar");
+    var eps = document.querySelector(".eps");
     var tabsEl = document.querySelector(".tabs");
-    var sb = document.querySelector(".scriptbar");
-    if (!tb || !tabsEl) return;
-    var h1 = tb.offsetHeight;
-    tabsEl.style.top = h1 + "px";
-    var h2 = h1 + tabsEl.offsetHeight;
-    if (sb) { sb.style.top = h2 + "px"; h2 += sb.offsetHeight; }
+    if (!tb || !eps || !tabsEl) return;
+    var h = tb.offsetHeight;
+    eps.style.top = h + "px"; h += eps.offsetHeight;
+    tabsEl.style.top = h + "px"; h += tabsEl.offsetHeight;
+    var sb = document.querySelectorAll(".scriptbar");
+    for (var i = 0; i < sb.length; i++) sb[i].style.top = h + "px";
     var blks = document.querySelectorAll(".blk");
-    for (var i = 0; i < blks.length; i++) blks[i].style.scrollMarginTop = (h2 + 12) + "px";
+    for (var k = 0; k < blks.length; k++) blks[k].style.scrollMarginTop = (h + 12) + "px";
   }
   fixSticky();
   window.addEventListener("resize", fixSticky);
   window.addEventListener("orientationchange", function () { setTimeout(fixSticky, 300); });
 
-  /* ---------- 약봉투 전체화면 ---------- */
-  var ov = document.getElementById("overlay");
-  function openOv() {
+  /* ---------- 전체화면 ---------- */
+  var bodyY = 0;
+  function openOv(ov, img) {
+    bodyY = window.pageYOffset || 0;
+    var pic = ov.querySelector(".pic");
+    if (img) pic.style.backgroundImage = "url('" + img + "')";
     ov.hidden = false;
     document.body.className = "novscroll";
   }
   function closeOv() {
-    ov.hidden = true;
+    var ovs = document.querySelectorAll(".overlay");
+    for (var i = 0; i < ovs.length; i++) ovs[i].hidden = true;
     document.body.className = "";
-    window.scrollTo(0, window.__savedY || 0);
+    window.scrollTo(0, bodyY || 0);
   }
-  document.getElementById("yakTop").onclick = function () { window.__savedY = window.pageYOffset; openOv(); };
-  document.getElementById("yakBig").onclick = function () { window.__savedY = window.pageYOffset; openOv(); };
-  document.getElementById("ovclose").onclick = closeOv;
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    while (t && t !== document.body) {
+      if (t.getAttribute && t.getAttribute("data-close") !== null) { closeOv(); return; }
+      if (t === bigBtn) {
+        var act = bigBtn.getAttribute("data-act");
+        if (act === "yak") openOv(document.getElementById("ovYak"), "yakbongtu.png");
+        if (act === "disp") openOv(document.getElementById("ovDisp"), "washer-5e.jpg");
+        return;
+      }
+      if (t.id === "bigYak") { openOv(document.getElementById("ovYak"), "yakbongtu.png"); return; }
+      if (t.id === "bigWasher") { openOv(document.getElementById("ovDisp"), "washer-5e.jpg"); syncSw("dispSw", "washer-5e.jpg"); return; }
+      if (t.id === "bigBoiler") { openOv(document.getElementById("ovDisp"), "boiler-02.jpg"); syncSw("dispSw", "boiler-02.jpg"); return; }
+      if (t.getAttribute && t.getAttribute("data-sms")) {
+        var f = t.getAttribute("data-sms") === "delivery" ? "sms-delivery.png" : "sms-obituary.png";
+        openOv(document.getElementById("ovSms"), f); syncSw("smsSw", f); return;
+      }
+      if (t.getAttribute && t.getAttribute("data-img") && t.parentNode && t.parentNode.className === "ovsw") {
+        var ov = t.parentNode.parentNode;
+        openOv(ov, t.getAttribute("data-img"));
+        syncSw(t.parentNode.id, t.getAttribute("data-img"));
+        return;
+      }
+      t = t.parentNode;
+    }
+  });
+  function syncSw(id, img) {
+    var sw = document.getElementById(id);
+    if (!sw) return;
+    var bs = sw.getElementsByTagName("button");
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].className = bs[i].getAttribute("data-img") === img ? "on" : "";
+    }
+  }
   document.addEventListener("keydown", function (e) {
-    if (!ov.hidden && (e.key === "Escape" || e.keyCode === 27)) closeOv();
+    if (e.key === "Escape" || e.keyCode === 27) closeOv();
   });
 
-  /* ---------- 마지막 탭 기억 ---------- */
-  var last = read("pnnn_ep01_tab");
-  if (last === "2" || last === "3") showTab(last, false);
+  /* ---------- 마지막 편·탭 기억 ---------- */
+  var lastEp = read("pnnn_ep");
+  if (lastEp === "2" || lastEp === "3") showEp(lastEp, false);
+  else showEp("1", false);
 })();
 </script>
 </body>
