@@ -1254,6 +1254,16 @@
     if (e.key === "Escape" || e.keyCode === 27) closeOv();
   });
 
+  /* 아이패드 사파리: 터치로도 버튼을 확실히 다시 띄운다 */
+  function wake(e) {
+    var ovs = document.querySelectorAll(".overlay"), i;
+    for (i = 0; i < ovs.length; i++) {
+      if (!ovs[i].hidden && ovs[i].contains(e.target)) { armDim(ovs[i]); break; }
+    }
+  }
+  document.addEventListener("touchstart", wake, false);
+  document.addEventListener("pointerdown", wake, false);
+
   /* ---------- 마지막 편·탭 기억 ---------- */
   var lastEp = read("pnnn_ep");
   if (lastEp === "2" || lastEp === "3") showEp(lastEp, false);
